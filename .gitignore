@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+*.db
+*.sqlite
+
+node_modules/
+.next/
+out/
+
+.env
+.env.*
+!.env.example
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+/CAREROUTE PRD.pdf
+/CareRoute Analytics and Execution Addendum.pdf
