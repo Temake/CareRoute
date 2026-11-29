@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .config import CORS_ORIGIN_REGEX, CORS_ORIGINS, DATA_LABELS, DATABASE_URL
 from .db import init_db
-from .routers import analytics, facilities
+from .routers import analytics, facilities, operations
 
 
 @asynccontextmanager
@@ -21,6 +21,7 @@ app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS, allow_origin_rege
                    allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 app.include_router(analytics.router)
 app.include_router(facilities.router)
+app.include_router(operations.router)
 
 
 @app.get("/api/health")

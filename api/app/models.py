@@ -195,6 +195,36 @@ class InventoryItem(SQLModel, table=True):
     updated_at: datetime
 
 
+class TransferProposal(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    run_id: str = Field(index=True)
+    item_code: str
+    from_facility_id: str = Field(foreign_key="facility.id")
+    to_facility_id: str = Field(foreign_key="facility.id")
+    quantity: int
+    batch: Optional[str] = None
+    expiry_date: Optional[date] = None
+    distance_km: float
+    transport_hours: float
+    rationale: str
+    status: str = "pending"
+    created_at: datetime
+    decided_by: Optional[str] = None
+    decided_at: Optional[datetime] = None
+    decision_note: Optional[str] = None
+
+
+class AuditEvent(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    at: datetime = Field(index=True)
+    actor: str
+    role: str
+    action: str
+    entity: str
+    entity_id: str
+    detail: str
+
+
 class QuarantinedRow(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     source_file: str

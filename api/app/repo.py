@@ -20,6 +20,6 @@ def facility_views(s: Session, system_id: int = DEMO_SYSTEM_ID) -> list[Facility
     return [
         FacilityView(id=f.id, name=f.name, tier=f.tier, x_km=f.x_km, y_km=f.y_km, operating_status=f.operating_status,
                      contact=f.contact, verified=f.verified, updated_at=f.updated_at, services=services[f.id],
-                     capacity=capacity.get(f.id), inventory=inventory[f.id])
+                     capacity=capacity.get(f.id), inventory=inventory[f.id], storage_types=tuple(f.storage.split(";")))
         for f in facilities
     ]

@@ -15,6 +15,8 @@ const nav = [
   { href: "/", label: "Overview" },
   { href: "/regions", label: "Regional pressure" },
   { href: "/find", label: "Find care" },
+  { href: "/operations", label: "Operations" },
+  { href: "/optimizer", label: "Supply optimizer" },
 ];
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

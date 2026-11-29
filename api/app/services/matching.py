@@ -24,6 +24,7 @@ class FacilityView:
     services: dict = field(default_factory=dict)
     capacity: dict | None = None
     inventory: list = field(default_factory=list)
+    storage_types: tuple = ()
 
 
 def freshness(updated_at: datetime, verified: bool, now: datetime) -> dict:
