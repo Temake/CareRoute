@@ -1,6 +1,7 @@
 """Validate → quarantine → load. Usage: python -m pipeline.load [--reset] [--no-rebase]"""
 import csv
 import json
+import os
 import sys
 from datetime import date, datetime, timedelta, timezone
 
@@ -8,12 +9,29 @@ from pydantic import ValidationError
 from sqlalchemy import delete, insert
 from sqlmodel import Session
 
+from app.auth import hash_password
 from app.catalog import ITEMS, SERVICES, TIERS
 from app.config import ANALYTICS_DIR, DEMO_DIR
 from app.db import engine, init_db
-from app.models import (CapacitySnapshot, Facility, FacilityService, Finding, Forecast, InventoryItem, LoadRun,
-                        PressureScore, QuarantinedRow, Recovery, Region, RegionalIntelligence, RegionalMetric,
-                        ResourceAllocation)
+from app.models import (AuditEvent, CapacitySnapshot, Facility, FacilityService, Finding, Forecast, InventoryItem,
+                        Investigation, LoadRun, MedicationEvent, Observation, Patient, PressureScore, QuarantinedRow,
+                        Recovery, Referral, Region, RegionalIntelligence, RegionalMetric, ResourceAllocation,
+                        TransferProposal, User)
+
+DEMO_USERS = [
+    ("nurse.ashvale", "Nurse Ama Boateng", "referring_clinician", "R09-P01"),
+    ("dr.ravenholt", "Dr Sam Whitfield", "receiving_clinician", "R09-S01"),
+    ("dr.larchmere", "Dr Ifeoma Clarke", "receiving_clinician", "R09-G01"),
+    ("admin.marbury", "Jo Patel (Facility admin)", "facility_admin", "R09-G02"),
+    ("planner.r09", "Alex Morgan (Supply planner)", "planner", None),
+]
+DEMO_PATIENTS = [
+    ("SYN-2041-7735", "Jordan Ellison", "1958-03-14", "M"),
+    ("SYN-3318-0462", "Priya Natarajan", "1991-07-02", "F"),
+    ("SYN-5520-1189", "Tomasz Wilk", "1976-11-23", "M"),
+    ("SYN-6604-3021", "Grace Mensah", "2015-05-09", "F"),
+    ("SYN-7782-5540", "Oliver Hart", "1949-01-30", "M"),
+]
 
 NOW_TZ = datetime.now(timezone.utc)
 NOW = NOW_TZ.replace(tzinfo=None)
@@ -157,6 +175,11 @@ def load_demo(ld):
 
     ld.run(DEMO_DIR / "inventory.csv", InventoryItem, "demo", transform=inventory, key=lambda o: (o.facility_id, o.item_code, o.batch))
 
+    password = os.getenv("DEMO_PASSWORD", "careroute2026")
+    ld.s.add_all([User(username=u, name=n, role=r, facility_id=f, password_hash=hash_password(password)) for u, n, r, f in DEMO_USERS])
+    ld.s.add_all([Patient(id=i, name=n, dob=date.fromisoformat(d), sex=x) for i, n, d, x in DEMO_PATIENTS])
+    print(f"  demo users {len(DEMO_USERS)}, synthetic patients {len(DEMO_PATIENTS)}")
+
 
 def main(argv):
     init_db(drop="--reset" in argv)
@@ -165,7 +188,8 @@ def main(argv):
     with Session(engine) as s:
         s.execute(delete(QuarantinedRow))
         s.execute(delete(LoadRun))
-        for m in (InventoryItem, CapacitySnapshot, FacilityService):
+        for m in (Observation, Investigation, MedicationEvent, Referral, Patient, User, TransferProposal, AuditEvent,
+                  InventoryItem, CapacitySnapshot, FacilityService):
             s.execute(delete(m))
         ld = Loader(s, shift)
         load_analytics(ld)

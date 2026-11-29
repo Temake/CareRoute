@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Badge, DataNote, type Tone } from "@/components/ui";
+import { useSession } from "@/components/session";
 import { api } from "@/lib/api";
 
 type Proposal = {
@@ -27,7 +28,8 @@ export default function Optimizer() {
   const [state, setState] = useState<State | null>(null);
   const [form, setForm] = useState({ lead_time_days: 7, max_km: 25, horizon_days: 30 });
   const [scenario, setScenario] = useState("base");
-  const [actor, setActor] = useState("Demo store officer");
+  const { user } = useSession();
+  const isPlanner = user?.role === "planner";
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -39,14 +41,14 @@ export default function Optimizer() {
   async function run() {
     setBusy(true); setError(null);
     try {
-      setState(await api<State>("/api/optimizer/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...form, actor }) }));
+      setState(await api<State>("/api/optimizer/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form) }));
     } catch (e) { setError(e instanceof Error ? e.message : "Run failed"); } finally { setBusy(false); }
   }
 
   async function decide(p: Proposal, decision: "approved" | "rejected") {
     const note = decision === "rejected" ? prompt("Reason for rejecting (optional)") ?? undefined : undefined;
     try {
-      await api(`/api/optimizer/proposals/${p.id}/decision`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ actor, decision, note }) });
+      await api(`/api/optimizer/proposals/${p.id}/decision`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ decision, note }) });
       const unmet = state?.unmet, skipped = state?.skipped;
       const fresh = await api<State>("/api/optimizer");
       setState({ ...fresh, unmet, skipped });
@@ -66,8 +68,7 @@ export default function Optimizer() {
               <input type="number" min={min} max={max} value={form[k]} onChange={(e) => setForm({ ...form, [k]: Number(e.target.value) })} className="mt-1 block w-28 rounded-md border border-slate-300 px-2 py-1.5" />
             </label>
           ))}
-          <label className="block">Acting as<input value={actor} onChange={(e) => setActor(e.target.value)} className="mt-1 block rounded-md border border-slate-300 px-2 py-1.5" /></label>
-          <button onClick={run} disabled={busy} className="rounded-md bg-brand-600 px-4 py-2 text-white hover:bg-brand-700 disabled:opacity-50">{busy ? "Running…" : "Run redistribution analysis"}</button>
+          <button onClick={run} disabled={busy || !isPlanner} title={isPlanner ? "" : "Only the regional supply planner can run analyses"} className="rounded-md bg-brand-600 px-4 py-2 text-white hover:bg-brand-700 disabled:opacity-50">{busy ? "Running…" : "Run redistribution analysis"}</button>
         </div>
         <DataNote>
           Rules: surplus = usable stock − reorder level − lead-time demand (or stock that would expire unused); only facilities at or below
@@ -139,7 +140,7 @@ export default function Optimizer() {
                   <td className="px-4 py-2 text-xs">{p.batch}<br />{p.expiry_date ?? "—"}</td>
                   <td className="max-w-sm px-4 py-2 text-xs text-slate-600">{p.rationale}</td>
                   <td className="px-4 py-2">
-                    {p.status === "pending" ? (
+                    {p.status === "pending" && isPlanner ? (
                       <div className="flex gap-1">
                         <button onClick={() => decide(p, "approved")} className="rounded bg-brand-600 px-2 py-1 text-xs text-white hover:bg-brand-700">Approve</button>
                         <button onClick={() => decide(p, "rejected")} className="rounded border border-slate-300 px-2 py-1 text-xs hover:bg-slate-50">Reject</button>

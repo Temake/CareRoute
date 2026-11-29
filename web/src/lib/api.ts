@@ -1,13 +1,30 @@
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
+export const API_URL = (process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
+
+export type FieldIssue = { field: string; message: string };
+
+export class ApiError extends Error {
+  constructor(public status: number, message: string, public issues: { errors: FieldIssue[]; warnings: FieldIssue[] } | null = null) {
+    super(message);
+  }
+}
 
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_URL}${path}`, { cache: "no-store", ...init });
+  const base = typeof window === "undefined" ? API_URL : "";
+  const res = await fetch(`${base}${path}`, { cache: "no-store", credentials: "same-origin", ...init });
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
-    throw new Error(body.detail ?? `Request failed (${res.status})`);
+    const d = body.detail;
+    if (d && typeof d === "object" && !Array.isArray(d)) throw new ApiError(res.status, d.message ?? "Request failed", d);
+    const msg = typeof d === "string" ? d : Array.isArray(d) ? d.map((x: { msg: string }) => x.msg).join("; ") : `Request failed (${res.status})`;
+    throw new ApiError(res.status, msg);
   }
   return res.json();
 }
+
+export const post = <T,>(path: string, body: unknown = {}) =>
+  api<T>(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+
+export type SessionUser = { username: string; name: string; role: string; role_label: string; facility_id: string | null; facility: string };
 
 export type Labelled<T> = { data: T; label: string; source?: string };
 

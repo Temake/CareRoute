@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Badge, DataNote, FreshnessBadge, type Tone } from "@/components/ui";
-import { API_URL, api, type Freshness } from "@/lib/api";
+import { useSession } from "@/components/session";
+import { api, type Freshness } from "@/lib/api";
 
 type Stock = {
   id: number; facility_id: string; facility: string; item_code: string; item_name: string; quantity: number; unit: string;
@@ -24,7 +25,8 @@ export default function Operations() {
   const [auditLog, setAudit] = useState<Audit[]>([]);
   const [dq, setDq] = useState<DQ | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [actor, setActor] = useState("Demo facility admin");
+  const { user } = useSession();
+  const canEdit = (facilityId: string) => user?.role === "planner" || (user?.role === "facility_admin" && user.facility_id === facilityId);
 
   const load = useCallback(async () => {
     try {
@@ -41,7 +43,7 @@ export default function Operations() {
     try {
       await api(`/api/facilities/${f.id}/confirm`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ actor, capacity_available: capacity === "" ? null : Number(capacity) }),
+        body: JSON.stringify({ capacity_available: capacity === "" ? null : Number(capacity) }),
       });
       await load();
     } catch (e) { alert(e instanceof Error ? e.message : "Update failed"); }
@@ -52,7 +54,7 @@ export default function Operations() {
     try {
       await api(`/api/inventory/${s.id}`, {
         method: "PATCH", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ actor, quantity: Number(qty) }),
+        body: JSON.stringify({ quantity: Number(qty) }),
       });
       await load();
     } catch (e) { alert(e instanceof Error ? e.message : "Update failed"); }
@@ -65,8 +67,8 @@ export default function Operations() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <label className="text-sm">Acting as <input value={actor} onChange={(e) => setActor(e.target.value)} className="ml-2 rounded-md border border-slate-300 px-2 py-1" /></label>
-        <a href={`${API_URL}/api/ops/export.csv`} className="rounded-md border border-brand-600 px-3 py-1.5 text-sm text-brand-700 hover:bg-brand-50">Export operational summary (CSV)</a>
+        <p className="text-sm text-slate-600">{user?.role === "facility_admin" ? "You can update your own facility. " : user?.role === "planner" ? "You can update any facility in the region. " : "Read-only view for your role. "}Updates are recorded in the audit trail.</p>
+        <a href="/api/ops/export.csv" className="rounded-md border border-brand-600 px-3 py-1.5 text-sm text-brand-700 hover:bg-brand-50">Export operational summary (CSV)</a>
       </div>
 
       <section className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-7">
@@ -89,7 +91,7 @@ export default function Operations() {
             <tr><th className="px-4 py-2">Facility</th><th className="px-4 py-2">Status</th><th className="px-4 py-2">Capacity</th><th className="px-4 py-2">Stock alerts</th><th className="px-4 py-2">Confirm current status</th></tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {data.facilities.map((f) => <FacilityRow key={f.id} f={f} onConfirm={confirm} />)}
+            {data.facilities.map((f) => <FacilityRow key={f.id} f={f} onConfirm={confirm} editable={canEdit(f.id)} />)}
           </tbody>
         </table>
       </section>
@@ -101,7 +103,7 @@ export default function Operations() {
             <tr><th className="px-4 py-2">Facility</th><th className="px-4 py-2">Item</th><th className="px-4 py-2 text-right">On hand</th><th className="px-4 py-2 text-right">Reorder / target</th><th className="px-4 py-2">Status</th><th className="px-4 py-2">Expiry</th><th className="px-4 py-2">Update count</th></tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {data.stock_alerts.map((s) => <StockRow key={s.id} s={s} onUpdate={updateStock} />)}
+            {data.stock_alerts.map((s) => <StockRow key={s.id} s={s} onUpdate={updateStock} editable={canEdit(s.facility_id)} />)}
           </tbody>
         </table>
       </section>
@@ -140,7 +142,7 @@ export default function Operations() {
   );
 }
 
-function FacilityRow({ f, onConfirm }: { f: Fac; onConfirm: (f: Fac, cap: string) => void }) {
+function FacilityRow({ f, onConfirm, editable }: { f: Fac; onConfirm: (f: Fac, cap: string) => void; editable: boolean }) {
   const [cap, setCap] = useState("");
   const closed = f.operating_status === "closed";
   return (
@@ -154,7 +156,7 @@ function FacilityRow({ f, onConfirm }: { f: Fac; onConfirm: (f: Fac, cap: string
         {!f.alerts.low && !f.alerts.near_expiry && <span className="text-xs text-slate-400">none</span>}
       </td>
       <td className="px-4 py-2">
-        {!closed && (
+        {!closed && editable && (
           <div className="flex items-center gap-2">
             <input value={cap} onChange={(e) => setCap(e.target.value.replace(/\D/g, ""))} placeholder="free now" className="w-20 rounded border border-slate-300 px-2 py-1 text-xs" />
             <button onClick={() => { onConfirm(f, cap); setCap(""); }} className="rounded bg-brand-600 px-2 py-1 text-xs text-white hover:bg-brand-700">Confirm</button>
@@ -165,7 +167,7 @@ function FacilityRow({ f, onConfirm }: { f: Fac; onConfirm: (f: Fac, cap: string
   );
 }
 
-function StockRow({ s, onUpdate }: { s: Stock; onUpdate: (s: Stock, q: string) => void }) {
+function StockRow({ s, onUpdate, editable }: { s: Stock; onUpdate: (s: Stock, q: string) => void; editable: boolean }) {
   const [qty, setQty] = useState("");
   return (
     <tr>
@@ -176,10 +178,10 @@ function StockRow({ s, onUpdate }: { s: Stock; onUpdate: (s: Stock, q: string) =
       <td className="px-4 py-2"><Badge tone={stockTone[s.status]}>{s.status}</Badge></td>
       <td className="px-4 py-2">{s.expiry_date ? <span className={s.near_expiry ? "font-medium text-amber-700" : ""}>{s.expiry_date} ({s.days_to_expiry}d)</span> : "—"}</td>
       <td className="px-4 py-2">
-        <div className="flex items-center gap-2">
+        {editable && <div className="flex items-center gap-2">
           <input value={qty} onChange={(e) => setQty(e.target.value.replace(/\D/g, ""))} placeholder="count" className="w-16 rounded border border-slate-300 px-2 py-1 text-xs" />
           <button onClick={() => { onUpdate(s, qty); setQty(""); }} className="rounded border border-brand-600 px-2 py-1 text-xs text-brand-700 hover:bg-brand-50">Save</button>
-        </div>
+        </div>}
       </td>
     </tr>
   );

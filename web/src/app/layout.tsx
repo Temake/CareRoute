@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
+import { SessionProvider, UserMenu } from "@/components/session";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -15,6 +16,7 @@ const nav = [
   { href: "/", label: "Overview" },
   { href: "/regions", label: "Regional pressure" },
   { href: "/find", label: "Find care" },
+  { href: "/referrals", label: "Referrals" },
   { href: "/operations", label: "Operations" },
   { href: "/optimizer", label: "Supply optimizer" },
 ];
@@ -23,6 +25,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} min-h-screen font-sans antialiased`}>
+        <SessionProvider>
         <header className="border-b border-slate-200 bg-white">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-4 py-3">
             <Link href="/" className="flex items-center gap-2 text-lg font-semibold text-brand-700">
@@ -36,6 +39,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 </Link>
               ))}
             </nav>
+            <div className="ml-auto"><UserMenu /></div>
           </div>
         </header>
         <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
@@ -46,6 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             triage or guarantee live availability. In an emergency call 999.
           </div>
         </footer>
+        </SessionProvider>
       </body>
     </html>
   );

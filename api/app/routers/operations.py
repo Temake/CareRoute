@@ -9,9 +9,10 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from sqlmodel import Session, select
 
+from ..auth import STAFF, require
 from ..config import DATA_LABELS
 from ..db import get_session
-from ..models import AuditEvent, CapacitySnapshot, Facility, FacilityService, InventoryItem, TransferProposal
+from ..models import User, AuditEvent, CapacitySnapshot, Facility, FacilityService, InventoryItem, TransferProposal
 from ..repo import facility_views
 from ..services.optimizer import Assumptions, compare, propose
 from .facilities import summarise
@@ -23,18 +24,21 @@ def utcnow():
     return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
-def audit(s: Session, actor: str, role: str, action: str, entity: str, entity_id, detail: dict):
-    s.add(AuditEvent(at=utcnow(), actor=actor, role=role, action=action, entity=entity, entity_id=str(entity_id),
+def audit(s: Session, user: User, action: str, entity: str, entity_id, detail: dict):
+    s.add(AuditEvent(at=utcnow(), actor=user.username, role=user.role, action=action, entity=entity, entity_id=str(entity_id),
                      detail=json.dumps(detail, default=str)))
 
 
-class Actor(BaseModel):
-    actor: str = Field(min_length=2, max_length=80)
-    role: str = "facility_admin"
+EDITORS = ("facility_admin", "planner")
+
+
+def can_edit(user: User, facility_id: str):
+    if user.role == "facility_admin" and user.facility_id != facility_id:
+        raise HTTPException(403, "Facility administrators can only update their own facility")
 
 
 @router.get("/ops/summary")
-def ops_summary(s: Session = Depends(get_session)):
+def ops_summary(user: User = Depends(require(*STAFF)), s: Session = Depends(get_session)):
     now = utcnow()
     facilities = [summarise(f, now) for f in facility_views(s)]
     stock = [{**r, "facility_id": f["id"], "facility": f["name"]} for f in facilities for r in f["stock"]]
@@ -59,7 +63,7 @@ def ops_summary(s: Session = Depends(get_session)):
 
 
 @router.get("/ops/export.csv")
-def ops_export(s: Session = Depends(get_session)):
+def ops_export(user: User = Depends(require(*STAFF)), s: Session = Depends(get_session)):
     now = utcnow()
     buf = io.StringIO()
     w = csv.writer(buf)
@@ -75,12 +79,14 @@ def ops_export(s: Session = Depends(get_session)):
                              headers={"Content-Disposition": "attachment; filename=careroute_operations_summary.csv"})
 
 
-class ConfirmStatus(Actor):
+class ConfirmStatus(BaseModel):
     capacity_available: int | None = Field(default=None, ge=0)
 
 
 @router.post("/facilities/{facility_id}/confirm")
-def confirm_status(facility_id: str, body: ConfirmStatus, s: Session = Depends(get_session)):
+def confirm_status(facility_id: str, body: ConfirmStatus, user: User = Depends(require(*EDITORS)),
+                   s: Session = Depends(get_session)):
+    can_edit(user, facility_id)
     f = s.get(Facility, facility_id)
     if not f:
         raise HTTPException(404, "Facility not found")
@@ -91,36 +97,38 @@ def confirm_status(facility_id: str, body: ConfirmStatus, s: Session = Depends(g
         if not last or body.capacity_available > last.capacity_total:
             raise HTTPException(422, "Available capacity cannot exceed total capacity")
         s.add(CapacitySnapshot(facility_id=facility_id, capacity_unit=last.capacity_unit, capacity_total=last.capacity_total,
-                               capacity_available=body.capacity_available, reported_at=now, reported_by=body.actor))
+                               capacity_available=body.capacity_available, reported_at=now, reported_by=user.username))
     before = {"updated_at": f.updated_at, "verified": f.verified, "capacity_available": last.capacity_available if last else None}
     f.updated_at, f.verified = now, True
     for svc in s.exec(select(FacilityService).where(FacilityService.facility_id == facility_id)):
         svc.updated_at = now
-    audit(s, body.actor, body.role, "confirm_status", "facility", facility_id,
+    audit(s, user, "confirm_status", "facility", facility_id,
           {"before": before, "after": {"updated_at": now, "verified": True, "capacity_available": body.capacity_available}})
     s.commit()
     return {"ok": True, "updated_at": now.isoformat()}
 
 
-class StockUpdate(Actor):
+class StockUpdate(BaseModel):
     quantity: int = Field(ge=0)
 
 
 @router.patch("/inventory/{item_id}")
-def update_stock(item_id: int, body: StockUpdate, s: Session = Depends(get_session)):
+def update_stock(item_id: int, body: StockUpdate, user: User = Depends(require(*EDITORS)),
+                 s: Session = Depends(get_session)):
     item = s.get(InventoryItem, item_id)
     if not item:
         raise HTTPException(404, "Inventory record not found")
+    can_edit(user, item.facility_id)
     before = item.quantity
     item.quantity, item.updated_at = body.quantity, utcnow()
-    audit(s, body.actor, body.role, "update_stock", "inventory", item_id,
+    audit(s, user, "update_stock", "inventory", item_id,
           {"facility_id": item.facility_id, "item_code": item.item_code, "before": before, "after": body.quantity})
     s.commit()
     return {"ok": True}
 
 
 @router.get("/audit")
-def audit_log(limit: int = 50, s: Session = Depends(get_session)):
+def audit_log(limit: int = 50, user: User = Depends(require(*STAFF)), s: Session = Depends(get_session)):
     rows = s.exec(select(AuditEvent).order_by(AuditEvent.at.desc()).limit(min(limit, 200))).all()
     return [{**r.model_dump(), "detail": json.loads(r.detail)} for r in rows]
 
@@ -129,7 +137,6 @@ class RunRequest(BaseModel):
     lead_time_days: int = Field(7, ge=1, le=60)
     max_km: float = Field(25, ge=1, le=80)
     horizon_days: int = Field(30, ge=7, le=90)
-    actor: str = "planner"
 
 
 def _proposal_out(p: TransferProposal, names: dict) -> dict:
@@ -139,7 +146,7 @@ def _proposal_out(p: TransferProposal, names: dict) -> dict:
 
 
 @router.post("/optimizer/run")
-def run_optimizer(body: RunRequest, s: Session = Depends(get_session)):
+def run_optimizer(body: RunRequest, user: User = Depends(require("planner")), s: Session = Depends(get_session)):
     now = utcnow()
     a = Assumptions(lead_time_days=body.lead_time_days, max_km=body.max_km, horizon_days=body.horizon_days)
     views = facility_views(s)
@@ -152,14 +159,14 @@ def run_optimizer(body: RunRequest, s: Session = Depends(get_session)):
                                to_facility_id=p["to_facility_id"], quantity=p["quantity"], batch=p["batch"],
                                expiry_date=p["expiry_date"], distance_km=p["distance_km"],
                                transport_hours=p["transport_hours"], rationale=p["rationale"], created_at=now))
-    audit(s, body.actor, "planner", "optimizer_run", "optimizer", run_id,
+    audit(s, user, "optimizer_run", "optimizer", run_id,
           {"assumptions": result["assumptions"], "proposals": len(result["proposals"]), "unmet": len(result["unmet"])})
     s.commit()
-    return {**latest(s), "unmet": result["unmet"], "skipped": result["skipped"]}
+    return {**latest(user, s), "unmet": result["unmet"], "skipped": result["skipped"]}
 
 
 @router.get("/optimizer")
-def latest(s: Session = Depends(get_session)):
+def latest(user: User = Depends(require(*STAFF)), s: Session = Depends(get_session)):
     now = utcnow()
     last = s.exec(select(TransferProposal).order_by(TransferProposal.created_at.desc())).first()
     if not last:
@@ -182,20 +189,20 @@ def latest(s: Session = Depends(get_session)):
     }
 
 
-class Decision(Actor):
+class Decision(BaseModel):
     decision: str = Field(pattern="^(approved|rejected)$")
     note: str | None = None
 
 
 @router.post("/optimizer/proposals/{proposal_id}/decision")
-def decide(proposal_id: int, body: Decision, s: Session = Depends(get_session)):
+def decide(proposal_id: int, body: Decision, user: User = Depends(require("planner")), s: Session = Depends(get_session)):
     p = s.get(TransferProposal, proposal_id)
     if not p:
         raise HTTPException(404, "Proposal not found")
     if p.status != "pending":
         raise HTTPException(409, f"Proposal already {p.status}")
-    p.status, p.decided_by, p.decided_at, p.decision_note = body.decision, body.actor, utcnow(), body.note
-    audit(s, body.actor, body.role, f"transfer_{body.decision}", "transfer_proposal", proposal_id,
+    p.status, p.decided_by, p.decided_at, p.decision_note = body.decision, user.name, utcnow(), body.note
+    audit(s, user, f"transfer_{body.decision}", "transfer_proposal", proposal_id,
           {"item_code": p.item_code, "from": p.from_facility_id, "to": p.to_facility_id, "quantity": p.quantity, "note": body.note})
     s.commit()
     return {"ok": True, "status": p.status}

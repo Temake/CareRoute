@@ -214,6 +214,75 @@ class TransferProposal(SQLModel, table=True):
     decision_note: Optional[str] = None
 
 
+class User(SQLModel, table=True):
+    username: str = Field(primary_key=True)
+    name: str
+    role: str
+    facility_id: Optional[str] = Field(default=None, foreign_key="facility.id")
+    password_hash: str
+
+
+class Patient(SQLModel, table=True):
+    id: str = Field(primary_key=True)
+    name: str
+    dob: date
+    sex: str
+
+
+class Referral(SQLModel, table=True):
+    id: str = Field(primary_key=True)
+    patient_id: str = Field(foreign_key="patient.id", index=True)
+    referring_facility_id: str = Field(foreign_key="facility.id")
+    receiving_facility_id: str = Field(foreign_key="facility.id", index=True)
+    service_code: str
+    urgency: str
+    reason: str
+    allergies: str
+    notes: Optional[str] = None
+    status: str = "sent"
+    token_hash: str = Field(index=True, unique=True)
+    created_by: str
+    created_at: datetime
+    expires_at: datetime
+    received_at: Optional[datetime] = None
+    revoked_at: Optional[datetime] = None
+    warnings: str = "[]"
+
+
+class Observation(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    referral_id: str = Field(foreign_key="referral.id", index=True)
+    kind: str
+    value: float
+    unit: str
+    measured_at: datetime
+    author: str
+
+
+class Investigation(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    referral_id: str = Field(foreign_key="referral.id", index=True)
+    test_name: str
+    result: str
+    unit: Optional[str] = None
+    reference_range: Optional[str] = None
+    tested_at: datetime
+    source: str
+    status: str
+    author: str
+
+
+class MedicationEvent(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    referral_id: str = Field(foreign_key="referral.id", index=True)
+    medication: str
+    dose: Optional[str] = None
+    route: Optional[str] = None
+    at: Optional[datetime] = None
+    status: str
+    author: str
+
+
 class AuditEvent(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     at: datetime = Field(index=True)
