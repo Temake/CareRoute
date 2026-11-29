@@ -1,0 +1,213 @@
+system_id,country_id,region_name,country_name,income_group,population
+1,1,United Kingdom Region 01,United Kingdom,High income,9133000
+2,1,United Kingdom Region 02,United Kingdom,High income,6850000
+3,1,United Kingdom Region 03,United Kingdom,High income,4567000
+4,1,United Kingdom Region 04,United Kingdom,High income,2283000
+5,1,United Kingdom Region 05,United Kingdom,High income,9133000
+6,1,United Kingdom Region 06,United Kingdom,High income,6850000
+7,1,United Kingdom Region 07,United Kingdom,High income,4567000
+8,1,United Kingdom Region 08,United Kingdom,High income,2283000
+9,1,United Kingdom Region 09,United Kingdom,High income,9133000
+10,1,United Kingdom Region 10,United Kingdom,High income,6850000
+11,1,United Kingdom Region 11,United Kingdom,High income,4567000
+12,1,United Kingdom Region 12,United Kingdom,High income,2283000
+13,2,Ireland Region 01,Ireland,High income,1060000
+14,2,Ireland Region 02,Ireland,High income,795000
+15,2,Ireland Region 03,Ireland,High income,530000
+16,2,Ireland Region 04,Ireland,High income,265000
+17,2,Ireland Region 05,Ireland,High income,1060000
+18,2,Ireland Region 06,Ireland,High income,795000
+19,2,Ireland Region 07,Ireland,High income,530000
+20,2,Ireland Region 08,Ireland,High income,265000
+21,3,France Region 01,France,High income,13680000
+22,3,France Region 02,France,High income,10260000
+23,3,France Region 03,France,High income,6840000
+24,3,France Region 04,France,High income,3420000
+25,3,France Region 05,France,High income,13680000
+26,3,France Region 06,France,High income,10260000
+27,3,France Region 07,France,High income,6840000
+28,3,France Region 08,France,High income,3420000
+29,4,Germany Region 01,Germany,High income,16660000
+30,4,Germany Region 02,Germany,High income,12495000
+31,4,Germany Region 03,Germany,High income,8330000
+32,4,Germany Region 04,Germany,High income,4165000
+33,4,Germany Region 05,Germany,High income,16660000
+34,4,Germany Region 06,Germany,High income,12495000
+35,4,Germany Region 07,Germany,High income,8330000
+36,4,Germany Region 08,Germany,High income,4165000
+37,5,Netherlands Region 01,Netherlands,High income,3580000
+38,5,Netherlands Region 02,Netherlands,High income,2685000
+39,5,Netherlands Region 03,Netherlands,High income,1790000
+40,5,Netherlands Region 04,Netherlands,High income,895000
+41,5,Netherlands Region 05,Netherlands,High income,3580000
+42,5,Netherlands Region 06,Netherlands,High income,2685000
+43,5,Netherlands Region 07,Netherlands,High income,1790000
+44,5,Netherlands Region 08,Netherlands,High income,895000
+45,6,Austria Region 01,Austria,High income,1820000
+46,6,Austria Region 02,Austria,High income,1365000
+47,6,Austria Region 03,Austria,High income,910000
+48,6,Austria Region 04,Austria,High income,455000
+49,6,Austria Region 05,Austria,High income,1820000
+50,6,Austria Region 06,Austria,High income,1365000
+51,6,Austria Region 07,Austria,High income,910000
+52,6,Austria Region 08,Austria,High income,455000
+53,7,Switzerland Region 01,Switzerland,High income,1780000
+54,7,Switzerland Region 02,Switzerland,High income,1335000
+55,7,Switzerland Region 03,Switzerland,High income,890000
+56,7,Switzerland Region 04,Switzerland,High income,445000
+57,7,Switzerland Region 05,Switzerland,High income,1780000
+58,7,Switzerland Region 06,Switzerland,High income,1335000
+59,7,Switzerland Region 07,Switzerland,High income,890000
+60,7,Switzerland Region 08,Switzerland,High income,445000
+61,8,Sweden Region 01,Sweden,High income,2100000
+62,8,Sweden Region 02,Sweden,High income,1575000
+63,8,Sweden Region 03,Sweden,High income,1050000
+64,8,Sweden Region 04,Sweden,High income,525000
+65,8,Sweden Region 05,Sweden,High income,2100000
+66,8,Sweden Region 06,Sweden,High income,1575000
+67,8,Sweden Region 07,Sweden,High income,1050000
+68,8,Sweden Region 08,Sweden,High income,525000
+69,9,Norway Region 01,Norway,High income,1100000
+70,9,Norway Region 02,Norway,High income,825000
+71,9,Norway Region 03,Norway,High income,550000
+72,9,Norway Region 04,Norway,High income,275000
+73,9,Norway Region 05,Norway,High income,1100000
+74,9,Norway Region 06,Norway,High income,825000
+75,9,Norway Region 07,Norway,High income,550000
+76,9,Norway Region 08,Norway,High income,275000
+77,10,Denmark Region 01,Denmark,High income,1180000
+78,10,Denmark Region 02,Denmark,High income,885000
+79,10,Denmark Region 03,Denmark,High income,590000
+80,10,Denmark Region 04,Denmark,High income,295000
+81,10,Denmark Region 05,Denmark,High income,1180000
+82,10,Denmark Region 06,Denmark,High income,885000
+83,10,Denmark Region 07,Denmark,High income,590000
+84,10,Denmark Region 08,Denmark,High income,295000
+85,11,Finland Region 01,Finland,High income,1120000
+86,11,Finland Region 02,Finland,High income,840000
+87,11,Finland Region 03,Finland,High income,560000
+88,11,Finland Region 04,Finland,High income,280000
+89,11,Finland Region 05,Finland,High income,1120000
+90,11,Finland Region 06,Finland,High income,840000
+91,11,Finland Region 07,Finland,High income,560000
+92,11,Finland Region 08,Finland,High income,280000
+93,12,Spain Region 01,Spain,High income,9680000
+94,12,Spain Region 02,Spain,High income,7260000
+95,12,Spain Region 03,Spain,High income,4840000
+96,12,Spain Region 04,Spain,High income,2420000
+97,12,Spain Region 05,Spain,High income,9680000
+98,12,Spain Region 06,Spain,High income,7260000
+99,12,Spain Region 07,Spain,High income,4840000
+100,12,Spain Region 08,Spain,High income,2420000
+101,13,Italy Region 01,Italy,High income,11800000
+102,13,Italy Region 02,Italy,High income,8850000
+103,13,Italy Region 03,Italy,High income,5900000
+104,13,Italy Region 04,Italy,High income,2950000
+105,13,Italy Region 05,Italy,High income,11800000
+106,13,Italy Region 06,Italy,High income,8850000
+107,13,Italy Region 07,Italy,High income,5900000
+108,13,Italy Region 08,Italy,High income,2950000
+109,14,United States Region 01,United States,High income,44907000
+110,14,United States Region 02,United States,High income,33680000
+111,14,United States Region 03,United States,High income,22453000
+112,14,United States Region 04,United States,High income,11227000
+113,14,United States Region 05,United States,High income,44907000
+114,14,United States Region 06,United States,High income,33680000
+115,14,United States Region 07,United States,High income,22453000
+116,14,United States Region 08,United States,High income,11227000
+117,14,United States Region 09,United States,High income,44907000
+118,14,United States Region 10,United States,High income,33680000
+119,14,United States Region 11,United States,High income,22453000
+120,14,United States Region 12,United States,High income,11227000
+121,15,Canada Region 01,Canada,High income,8000000
+122,15,Canada Region 02,Canada,High income,6000000
+123,15,Canada Region 03,Canada,High income,4000000
+124,15,Canada Region 04,Canada,High income,2000000
+125,15,Canada Region 05,Canada,High income,8000000
+126,15,Canada Region 06,Canada,High income,6000000
+127,15,Canada Region 07,Canada,High income,4000000
+128,15,Canada Region 08,Canada,High income,2000000
+129,16,Australia Region 01,Australia,High income,5340000
+130,16,Australia Region 02,Australia,High income,4005000
+131,16,Australia Region 03,Australia,High income,2670000
+132,16,Australia Region 04,Australia,High income,1335000
+133,16,Australia Region 05,Australia,High income,5340000
+134,16,Australia Region 06,Australia,High income,4005000
+135,16,Australia Region 07,Australia,High income,2670000
+136,16,Australia Region 08,Australia,High income,1335000
+137,17,New Zealand Region 01,New Zealand,High income,1040000
+138,17,New Zealand Region 02,New Zealand,High income,780000
+139,17,New Zealand Region 03,New Zealand,High income,520000
+140,17,New Zealand Region 04,New Zealand,High income,260000
+141,17,New Zealand Region 05,New Zealand,High income,1040000
+142,17,New Zealand Region 06,New Zealand,High income,780000
+143,17,New Zealand Region 07,New Zealand,High income,520000
+144,17,New Zealand Region 08,New Zealand,High income,260000
+145,18,Japan Region 01,Japan,High income,24900000
+146,18,Japan Region 02,Japan,High income,18675000
+147,18,Japan Region 03,Japan,High income,12450000
+148,18,Japan Region 04,Japan,High income,6225000
+149,18,Japan Region 05,Japan,High income,24900000
+150,18,Japan Region 06,Japan,High income,18675000
+151,18,Japan Region 07,Japan,High income,12450000
+152,18,Japan Region 08,Japan,High income,6225000
+153,19,South Korea Region 01,South Korea,High income,10340000
+154,19,South Korea Region 02,South Korea,High income,7755000
+155,19,South Korea Region 03,South Korea,High income,5170000
+156,19,South Korea Region 04,South Korea,High income,2585000
+157,19,South Korea Region 05,South Korea,High income,10340000
+158,19,South Korea Region 06,South Korea,High income,7755000
+159,19,South Korea Region 07,South Korea,High income,5170000
+160,19,South Korea Region 08,South Korea,High income,2585000
+161,20,Brazil Region 01,Brazil,Upper middle income,84440000
+162,20,Brazil Region 02,Brazil,Upper middle income,63330000
+163,20,Brazil Region 03,Brazil,Upper middle income,42220000
+164,20,Brazil Region 04,Brazil,Upper middle income,21110000
+165,21,Mexico Region 01,Mexico,Upper middle income,51880000
+166,21,Mexico Region 02,Mexico,Upper middle income,38910000
+167,21,Mexico Region 03,Mexico,Upper middle income,25940000
+168,21,Mexico Region 04,Mexico,Upper middle income,12970000
+169,22,Türkiye Region 01,Türkiye,Upper middle income,34120000
+170,22,Türkiye Region 02,Türkiye,Upper middle income,25590000
+171,22,Türkiye Region 03,Türkiye,Upper middle income,17060000
+172,22,Türkiye Region 04,Türkiye,Upper middle income,8530000
+173,23,China Region 01,China,Upper middle income,564280000
+174,23,China Region 02,China,Upper middle income,423210000
+175,23,China Region 03,China,Upper middle income,282140000
+176,23,China Region 04,China,Upper middle income,141070000
+177,24,South Africa Region 01,South Africa,Upper middle income,25280000
+178,24,South Africa Region 02,South Africa,Upper middle income,18960000
+179,24,South Africa Region 03,South Africa,Upper middle income,12640000
+180,24,South Africa Region 04,South Africa,Upper middle income,6320000
+181,25,India Region 01,India,Lower middle income,575240000
+182,25,India Region 02,India,Lower middle income,431430000
+183,25,India Region 03,India,Lower middle income,287620000
+184,25,India Region 04,India,Lower middle income,143810000
+185,26,Nigeria Region 01,Nigeria,Lower middle income,91160000
+186,26,Nigeria Region 02,Nigeria,Lower middle income,68370000
+187,26,Nigeria Region 03,Nigeria,Lower middle income,45580000
+188,26,Nigeria Region 04,Nigeria,Lower middle income,22790000
+189,27,Kenya Region 01,Kenya,Lower middle income,22120000
+190,27,Kenya Region 02,Kenya,Lower middle income,16590000
+191,27,Kenya Region 03,Kenya,Lower middle income,11060000
+192,27,Kenya Region 04,Kenya,Lower middle income,5530000
+193,28,Egypt Region 01,Egypt,Lower middle income,45800000
+194,28,Egypt Region 02,Egypt,Lower middle income,34350000
+195,28,Egypt Region 03,Egypt,Lower middle income,22900000
+196,28,Egypt Region 04,Egypt,Lower middle income,11450000
+197,29,Ethiopia Region 01,Ethiopia,Low income,51480000
+198,29,Ethiopia Region 02,Ethiopia,Low income,38610000
+199,29,Ethiopia Region 03,Ethiopia,Low income,25740000
+200,29,Ethiopia Region 04,Ethiopia,Low income,12870000
+201,30,Uganda Region 01,Uganda,Low income,19480000
+202,30,Uganda Region 02,Uganda,Low income,14610000
+203,30,Uganda Region 03,Uganda,Low income,9740000
+204,30,Uganda Region 04,Uganda,Low income,4870000
+205,31,Malawi Region 01,Malawi,Low income,8440000
+206,31,Malawi Region 02,Malawi,Low income,6330000
+207,31,Malawi Region 03,Malawi,Low income,4220000
+208,31,Malawi Region 04,Malawi,Low income,2110000
+209,32,Rwanda Region 01,Rwanda,Low income,5600000
+210,32,Rwanda Region 02,Rwanda,Low income,4200000
+211,32,Rwanda Region 03,Rwanda,Low income,2800000
+212,32,Rwanda Region 04,Rwanda,Low income,1400000

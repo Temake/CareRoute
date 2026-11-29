@@ -1,0 +1,356 @@
+system_id,country_name,scenario,allocation_priority_score,recommended_intervention,scenario_allocation,scenario_flag
+9,United Kingdom,Equal Allocation,87.34015239948427,Workforce Recruitment and Retention,14.084507042253522,simulated
+6,United Kingdom,Equal Allocation,86.39666146074767,Workforce Recruitment and Retention,14.084507042253522,simulated
+11,United Kingdom,Equal Allocation,86.18720768150946,Workforce Recruitment and Retention,14.084507042253522,simulated
+164,Brazil,Equal Allocation,81.41709650460083,Patient Flow and Capacity Management,14.084507042253522,simulated
+182,India,Equal Allocation,81.38143950381995,Workforce Recruitment and Retention,14.084507042253522,simulated
+2,United Kingdom,Equal Allocation,80.87428867176882,Workforce Recruitment and Retention,14.084507042253522,simulated
+12,United Kingdom,Equal Allocation,79.58887945622989,Workforce Recruitment and Retention,14.084507042253522,simulated
+3,United Kingdom,Equal Allocation,79.00322022483934,Workforce Recruitment and Retention,14.084507042253522,simulated
+192,Kenya,Equal Allocation,78.71722039235507,Infrastructure and Resource Investment,14.084507042253522,simulated
+45,Austria,Equal Allocation,78.48734601529472,Patient Flow and Capacity Management,14.084507042253522,simulated
+7,United Kingdom,Equal Allocation,77.69541810488647,Workforce Recruitment and Retention,14.084507042253522,simulated
+203,Uganda,Equal Allocation,77.07908797638254,Infrastructure and Resource Investment,14.084507042253522,simulated
+181,India,Equal Allocation,77.01948978150838,Workforce Recruitment and Retention,14.084507042253522,simulated
+184,India,Equal Allocation,76.58047159461819,Workforce Recruitment and Retention,14.084507042253522,simulated
+208,Malawi,Equal Allocation,76.45471567440086,Infrastructure and Resource Investment,14.084507042253522,simulated
+1,United Kingdom,Equal Allocation,75.83735613954175,Workforce Recruitment and Retention,14.084507042253522,simulated
+8,United Kingdom,Equal Allocation,75.61984655386055,Workforce Recruitment and Retention,14.084507042253522,simulated
+10,United Kingdom,Equal Allocation,75.4234530795195,Workforce Recruitment and Retention,14.084507042253522,simulated
+5,United Kingdom,Equal Allocation,74.82945921118741,Workforce Recruitment and Retention,14.084507042253522,simulated
+28,France,Equal Allocation,74.65851422838497,Workforce Recruitment and Retention,14.084507042253522,simulated
+41,Netherlands,Equal Allocation,74.53565944731169,Workforce Recruitment and Retention,14.084507042253522,simulated
+4,United Kingdom,Equal Allocation,73.31640047072628,Workforce Recruitment and Retention,14.084507042253522,simulated
+105,Italy,Equal Allocation,73.0449379622178,Quality Improvement and Clinical Review,14.084507042253522,simulated
+187,Nigeria,Equal Allocation,72.89316366719169,Quality Improvement and Clinical Review,14.084507042253522,simulated
+135,Australia,Equal Allocation,72.49814450440199,Workforce Recruitment and Retention,14.084507042253522,simulated
+180,South Africa,Equal Allocation,71.9035633496601,Patient Flow and Capacity Management,14.084507042253522,simulated
+176,China,Equal Allocation,71.15249893039599,Workforce Recruitment and Retention,14.084507042253522,simulated
+207,Malawi,Equal Allocation,71.03998338181715,Infrastructure and Resource Investment,14.084507042253522,simulated
+202,Uganda,Equal Allocation,70.14665580265799,Infrastructure and Resource Investment,14.084507042253522,simulated
+99,Spain,Equal Allocation,70.03685432518357,Workforce Recruitment and Retention,14.084507042253522,simulated
+133,Australia,Equal Allocation,69.97336807991714,Quality Improvement and Clinical Review,14.084507042253522,simulated
+165,Mexico,Equal Allocation,68.368775500724,Workforce Recruitment and Retention,14.084507042253522,simulated
+27,France,Equal Allocation,67.96017702038523,Workforce Recruitment and Retention,14.084507042253522,simulated
+172,Türkiye,Equal Allocation,67.80800510211704,Workforce Recruitment and Retention,14.084507042253522,simulated
+191,Kenya,Equal Allocation,66.9482680616649,Infrastructure and Resource Investment,14.084507042253522,simulated
+23,France,Equal Allocation,66.60972699191784,Patient Flow and Capacity Management,14.084507042253522,simulated
+20,Ireland,Equal Allocation,66.31531464321395,Workforce Recruitment and Retention,14.084507042253522,simulated
+152,Japan,Equal Allocation,66.25668891488633,Quality Improvement and Clinical Review,14.084507042253522,simulated
+210,Rwanda,Equal Allocation,66.11556379305082,Infrastructure and Resource Investment,14.084507042253522,simulated
+161,Brazil,Equal Allocation,66.0595141878909,Patient Flow and Capacity Management,14.084507042253522,simulated
+204,Uganda,Equal Allocation,65.56437853192963,Workforce Recruitment and Retention,14.084507042253522,simulated
+24,France,Equal Allocation,65.2561599350195,Patient Flow and Capacity Management,14.084507042253522,simulated
+132,Australia,Equal Allocation,64.78224072419836,Patient Flow and Capacity Management,14.084507042253522,simulated
+48,Austria,Equal Allocation,64.56911538857122,Patient Flow and Capacity Management,14.084507042253522,simulated
+193,Egypt,Equal Allocation,64.56815785963069,Workforce Recruitment and Retention,14.084507042253522,simulated
+129,Australia,Equal Allocation,64.54625028880254,Patient Flow and Capacity Management,14.084507042253522,simulated
+197,Ethiopia,Equal Allocation,64.17521835189606,Infrastructure and Resource Investment,14.084507042253522,simulated
+212,Rwanda,Equal Allocation,63.126357828335514,Infrastructure and Resource Investment,14.084507042253522,simulated
+21,France,Equal Allocation,63.12134640759624,Workforce Recruitment and Retention,14.084507042253522,simulated
+42,Netherlands,Equal Allocation,63.008646800552235,Patient Flow and Capacity Management,14.084507042253522,simulated
+98,Spain,Equal Allocation,62.987091554399264,Quality Improvement and Clinical Review,14.084507042253522,simulated
+65,Sweden,Equal Allocation,62.70578526559831,Workforce Recruitment and Retention,14.084507042253522,simulated
+170,Türkiye,Equal Allocation,62.44183255813477,Workforce Recruitment and Retention,14.084507042253522,simulated
+97,Spain,Equal Allocation,62.318414329215656,Patient Flow and Capacity Management,14.084507042253522,simulated
+153,South Korea,Equal Allocation,61.3955597684902,Quality Improvement and Clinical Review,14.084507042253522,simulated
+211,Rwanda,Equal Allocation,61.32887532558456,Infrastructure and Resource Investment,14.084507042253522,simulated
+40,Netherlands,Equal Allocation,61.31432637555625,Workforce Recruitment and Retention,14.084507042253522,simulated
+96,Spain,Equal Allocation,60.98289394296183,Patient Flow and Capacity Management,14.084507042253522,simulated
+25,France,Equal Allocation,60.80490524619554,Workforce Recruitment and Retention,14.084507042253522,simulated
+195,Egypt,Equal Allocation,60.55039445501176,Infrastructure and Resource Investment,14.084507042253522,simulated
+113,United States,Equal Allocation,60.50898551742677,Workforce Recruitment and Retention,14.084507042253522,simulated
+62,Sweden,Equal Allocation,60.39641981944942,Workforce Recruitment and Retention,14.084507042253522,simulated
+122,Canada,Equal Allocation,60.23918068232879,Workforce Recruitment and Retention,14.084507042253522,simulated
+179,South Africa,Equal Allocation,60.21282681810742,Infrastructure and Resource Investment,14.084507042253522,simulated
+106,Italy,Equal Allocation,59.14274568640905,Patient Flow and Capacity Management,14.084507042253522,simulated
+169,Türkiye,Equal Allocation,58.91307645682632,Infrastructure and Resource Investment,14.084507042253522,simulated
+166,Mexico,Equal Allocation,58.68228890829772,Patient Flow and Capacity Management,14.084507042253522,simulated
+26,France,Equal Allocation,58.318319495702845,Patient Flow and Capacity Management,14.084507042253522,simulated
+178,South Africa,Equal Allocation,58.07186567292452,Infrastructure and Resource Investment,14.084507042253522,simulated
+15,Ireland,Equal Allocation,57.48067404185399,Quality Improvement and Clinical Review,14.084507042253522,simulated
+121,Canada,Equal Allocation,56.01720536560677,Quality Improvement and Clinical Review,14.084507042253522,simulated
+9,United Kingdom,Equity-Focused,87.34015239948427,Workforce Recruitment and Retention,15.227209840019501,simulated
+6,United Kingdom,Equity-Focused,86.39666146074767,Workforce Recruitment and Retention,15.16922149184858,simulated
+11,United Kingdom,Equity-Focused,86.18720768150946,Workforce Recruitment and Retention,15.156348152871479,simulated
+164,Brazil,Equity-Focused,81.41709650460083,Patient Flow and Capacity Management,14.863170066698252,simulated
+182,India,Equity-Focused,81.38143950381995,Workforce Recruitment and Retention,14.860978534706664,simulated
+2,United Kingdom,Equity-Focused,80.87428867176882,Workforce Recruitment and Retention,14.829808294679205,simulated
+12,United Kingdom,Equity-Focused,79.58887945622989,Workforce Recruitment and Retention,14.750805143644609,simulated
+3,United Kingdom,Equity-Focused,79.00322022483934,Workforce Recruitment and Retention,14.714809661308692,simulated
+192,Kenya,Equity-Focused,78.71722039235507,Infrastructure and Resource Investment,14.697231688715622,simulated
+45,Austria,Equity-Focused,78.48734601529472,Patient Flow and Capacity Management,14.683103269601816,simulated
+7,United Kingdom,Equity-Focused,77.69541810488647,Workforce Recruitment and Retention,14.634430209257943,simulated
+203,Uganda,Equity-Focused,77.07908797638254,Infrastructure and Resource Investment,14.596549648234461,simulated
+181,India,Equity-Focused,77.01948978150838,Workforce Recruitment and Retention,14.59288665505368,simulated
+184,India,Equity-Focused,76.58047159461819,Workforce Recruitment and Retention,14.565903948140942,simulated
+208,Malawi,Equity-Focused,76.45471567440086,Infrastructure and Resource Investment,14.55817480333762,simulated
+1,United Kingdom,Equity-Focused,75.83735613954175,Workforce Recruitment and Retention,14.520230973477435,simulated
+8,United Kingdom,Equity-Focused,75.61984655386055,Workforce Recruitment and Retention,14.506862512724771,simulated
+10,United Kingdom,Equity-Focused,75.4234530795195,Workforce Recruitment and Retention,14.494791879398036,simulated
+5,United Kingdom,Equity-Focused,74.82945921118741,Workforce Recruitment and Retention,14.458284137951832,simulated
+28,France,Equity-Focused,74.65851422838497,Workforce Recruitment and Retention,14.447777606544022,simulated
+41,Netherlands,Equity-Focused,74.53565944731169,Workforce Recruitment and Retention,14.440226770042212,simulated
+4,United Kingdom,Equity-Focused,73.31640047072628,Workforce Recruitment and Retention,14.365289310505577,simulated
+105,Italy,Equity-Focused,73.0449379622178,Quality Improvement and Clinical Review,14.348604823339414,simulated
+187,Nigeria,Equity-Focused,72.89316366719169,Quality Improvement and Clinical Review,14.339276550748735,simulated
+135,Australia,Equity-Focused,72.49814450440199,Workforce Recruitment and Retention,14.31499808891559,simulated
+180,South Africa,Equity-Focused,71.9035633496601,Patient Flow and Capacity Management,14.278454251978259,simulated
+176,China,Equity-Focused,71.15249893039599,Workforce Recruitment and Retention,14.232292722222184,simulated
+207,Malawi,Equity-Focused,71.03998338181715,Infrastructure and Resource Investment,14.225377350237403,simulated
+202,Uganda,Equity-Focused,70.14665580265799,Infrastructure and Resource Investment,14.170472116319276,simulated
+99,Spain,Equity-Focused,70.03685432518357,Workforce Recruitment and Retention,14.163723555157688,simulated
+133,Australia,Equity-Focused,69.97336807991714,Quality Improvement and Clinical Review,14.1598215966508,simulated
+165,Mexico,Equity-Focused,68.368775500724,Workforce Recruitment and Retention,14.061200964131187,simulated
+27,France,Equity-Focused,67.96017702038523,Workforce Recruitment and Retention,14.036087897362659,simulated
+172,Türkiye,Equity-Focused,67.80800510211704,Workforce Recruitment and Retention,14.026735186259582,simulated
+191,Kenya,Equity-Focused,66.9482680616649,Infrastructure and Resource Investment,13.973894476518446,simulated
+23,France,Equity-Focused,66.60972699191784,Patient Flow and Capacity Management,13.953087241794032,simulated
+20,Ireland,Equity-Focused,66.31531464321395,Workforce Recruitment and Retention,13.934992223515085,simulated
+152,Japan,Equity-Focused,66.25668891488633,Quality Improvement and Clinical Review,13.931388999566174,simulated
+210,Rwanda,Equity-Focused,66.11556379305082,Infrastructure and Resource Investment,13.922715240906001,simulated
+161,Brazil,Equity-Focused,66.0595141878909,Patient Flow and Capacity Management,13.919270349296117,simulated
+204,Uganda,Equity-Focused,65.56437853192963,Workforce Recruitment and Retention,13.888838579757167,simulated
+24,France,Equity-Focused,65.2561599350195,Patient Flow and Capacity Management,13.869895009049099,simulated
+132,Australia,Equity-Focused,64.78224072419836,Patient Flow and Capacity Management,13.840767233599784,simulated
+48,Austria,Equity-Focused,64.56911538857122,Patient Flow and Capacity Management,13.827668235338136,simulated
+193,Egypt,Equity-Focused,64.56815785963069,Workforce Recruitment and Retention,13.827609384193618,simulated
+129,Australia,Equity-Focused,64.54625028880254,Patient Flow and Capacity Management,13.826262912497278,simulated
+197,Ethiopia,Equity-Focused,64.17521835189606,Infrastructure and Resource Investment,13.803458741035204,simulated
+212,Rwanda,Equity-Focused,63.126357828335514,Infrastructure and Resource Investment,13.738994222378132,simulated
+21,France,Equity-Focused,63.12134640759624,Workforce Recruitment and Retention,13.738686213049448,simulated
+42,Netherlands,Equity-Focused,63.008646800552235,Patient Flow and Capacity Management,13.731759528559245,simulated
+98,Spain,Equity-Focused,62.987091554399264,Quality Improvement and Clinical Review,13.7304347112584,simulated
+65,Sweden,Equity-Focused,62.70578526559831,Workforce Recruitment and Retention,13.71314521080013,simulated
+170,Türkiye,Equity-Focused,62.44183255813477,Workforce Recruitment and Retention,13.696922287110425,simulated
+97,Spain,Equity-Focused,62.318414329215656,Patient Flow and Capacity Management,13.689336820270878,simulated
+153,South Korea,Equity-Focused,61.3955597684902,Quality Improvement and Clinical Review,13.632616814406136,simulated
+211,Rwanda,Equity-Focused,61.32887532558456,Infrastructure and Resource Investment,13.628518289943385,simulated
+40,Netherlands,Equity-Focused,61.31432637555625,Workforce Recruitment and Retention,13.627624089962097,simulated
+96,Spain,Equity-Focused,60.98289394296183,Patient Flow and Capacity Management,13.607253762588147,simulated
+25,France,Equity-Focused,60.80490524619554,Workforce Recruitment and Retention,13.596314314105056,simulated
+195,Egypt,Equity-Focused,60.55039445501176,Infrastructure and Resource Investment,13.580671704551026,simulated
+113,United States,Equity-Focused,60.50898551742677,Workforce Recruitment and Retention,13.578126650018461,simulated
+62,Sweden,Equity-Focused,60.39641981944942,Workforce Recruitment and Retention,13.571208195777498,simulated
+122,Canada,Equity-Focused,60.23918068232879,Workforce Recruitment and Retention,13.561544045911196,simulated
+179,South Africa,Equity-Focused,60.21282681810742,Infrastructure and Resource Investment,13.559924298448477,simulated
+106,Italy,Equity-Focused,59.14274568640905,Patient Flow and Capacity Management,13.49415552983778,simulated
+169,Türkiye,Equity-Focused,58.91307645682632,Infrastructure and Resource Investment,13.480039719391286,simulated
+166,Mexico,Equity-Focused,58.68228890829772,Patient Flow and Capacity Management,13.465855175408795,simulated
+26,France,Equity-Focused,58.318319495702845,Patient Flow and Capacity Management,13.443485077133788,simulated
+178,South Africa,Equity-Focused,58.07186567292452,Infrastructure and Resource Investment,13.42833766077125,simulated
+15,Ireland,Equity-Focused,57.48067404185399,Quality Improvement and Clinical Review,13.392002148970619,simulated
+121,Canada,Equity-Focused,56.01720536560677,Quality Improvement and Clinical Review,13.302055200196422,simulated
+9,United Kingdom,Balanced,87.34015239948427,Workforce Recruitment and Retention,15.98901170519682,simulated
+6,United Kingdom,Balanced,86.39666146074767,Workforce Recruitment and Retention,15.892364458245286,simulated
+11,United Kingdom,Balanced,86.18720768150946,Workforce Recruitment and Retention,15.870908893283449,simulated
+164,Brazil,Balanced,81.41709650460083,Patient Flow and Capacity Management,15.382278749661406,simulated
+182,India,Balanced,81.38143950381995,Workforce Recruitment and Retention,15.378626196342093,simulated
+2,United Kingdom,Balanced,80.87428867176882,Workforce Recruitment and Retention,15.326675796296328,simulated
+12,United Kingdom,Balanced,79.58887945622989,Workforce Recruitment and Retention,15.195003877905332,simulated
+3,United Kingdom,Balanced,79.00322022483934,Workforce Recruitment and Retention,15.135011407345473,simulated
+192,Kenya,Balanced,78.71722039235507,Infrastructure and Resource Investment,15.105714786357023,simulated
+45,Austria,Balanced,78.48734601529472,Patient Flow and Capacity Management,15.082167421167345,simulated
+7,United Kingdom,Balanced,77.69541810488647,Workforce Recruitment and Retention,15.001045653927559,simulated
+203,Uganda,Balanced,77.07908797638254,Infrastructure and Resource Investment,14.93791138555509,simulated
+181,India,Balanced,77.01948978150838,Workforce Recruitment and Retention,14.931806396920454,simulated
+184,India,Balanced,76.58047159461819,Workforce Recruitment and Retention,14.886835218732555,simulated
+208,Malawi,Balanced,76.45471567440086,Infrastructure and Resource Investment,14.873953310727018,simulated
+1,United Kingdom,Balanced,75.83735613954175,Workforce Recruitment and Retention,14.810713594293379,simulated
+8,United Kingdom,Balanced,75.61984655386055,Workforce Recruitment and Retention,14.788432826372272,simulated
+10,United Kingdom,Balanced,75.4234530795195,Workforce Recruitment and Retention,14.768315104161047,simulated
+5,United Kingdom,Balanced,74.82945921118741,Workforce Recruitment and Retention,14.707468868417372,simulated
+28,France,Balanced,74.65851422838497,Workforce Recruitment and Retention,14.689957982737688,simulated
+41,Netherlands,Balanced,74.53565944731169,Workforce Recruitment and Retention,14.67737325523467,simulated
+4,United Kingdom,Balanced,73.31640047072628,Workforce Recruitment and Retention,14.55247748934028,simulated
+105,Italy,Balanced,73.0449379622178,Quality Improvement and Clinical Review,14.524670010730011,simulated
+187,Nigeria,Balanced,72.89316366719169,Quality Improvement and Clinical Review,14.509122889745546,simulated
+135,Australia,Balanced,72.49814450440199,Workforce Recruitment and Retention,14.468658786690305,simulated
+180,South Africa,Balanced,71.9035633496601,Patient Flow and Capacity Management,14.407752391794752,simulated
+176,China,Balanced,71.15249893039599,Workforce Recruitment and Retention,14.330816508867958,simulated
+207,Malawi,Balanced,71.03998338181715,Infrastructure and Resource Investment,14.319290888893326,simulated
+202,Uganda,Balanced,70.14665580265799,Infrastructure and Resource Investment,14.227782165696446,simulated
+99,Spain,Balanced,70.03685432518357,Workforce Recruitment and Retention,14.216534563760465,simulated
+133,Australia,Balanced,69.97336807991714,Quality Improvement and Clinical Review,14.210031299582319,simulated
+165,Mexico,Balanced,68.368775500724,Workforce Recruitment and Retention,14.045663578716297,simulated
+27,France,Balanced,67.96017702038523,Workforce Recruitment and Retention,14.003808467435418,simulated
+172,Türkiye,Balanced,67.80800510211704,Workforce Recruitment and Retention,13.988220615596958,simulated
+191,Kenya,Balanced,66.9482680616649,Infrastructure and Resource Investment,13.900152766028395,simulated
+23,France,Balanced,66.60972699191784,Patient Flow and Capacity Management,13.865474041487705,simulated
+20,Ireland,Balanced,66.31531464321395,Workforce Recruitment and Retention,13.835315677689461,simulated
+152,Japan,Balanced,66.25668891488633,Quality Improvement and Clinical Review,13.829310304441275,simulated
+210,Rwanda,Balanced,66.11556379305082,Infrastructure and Resource Investment,13.814854040007656,simulated
+161,Brazil,Balanced,66.0595141878909,Patient Flow and Capacity Management,13.80911255399118,simulated
+204,Uganda,Balanced,65.56437853192963,Workforce Recruitment and Retention,13.758392938092932,simulated
+24,France,Balanced,65.2561599350195,Patient Flow and Capacity Management,13.726820320246151,simulated
+132,Australia,Balanced,64.78224072419836,Patient Flow and Capacity Management,13.678274027830625,simulated
+48,Austria,Balanced,64.56911538857122,Patient Flow and Capacity Management,13.656442364061213,simulated
+193,Egypt,Balanced,64.56815785963069,Workforce Recruitment and Retention,13.656344278820349,simulated
+129,Australia,Balanced,64.54625028880254,Patient Flow and Capacity Management,13.65410015932645,simulated
+197,Ethiopia,Balanced,64.17521835189606,Infrastructure and Resource Investment,13.616093206889659,simulated
+212,Rwanda,Balanced,63.126357828335514,Infrastructure and Resource Investment,13.508652342461206,simulated
+21,France,Balanced,63.12134640759624,Workforce Recruitment and Retention,13.508138993580065,simulated
+42,Netherlands,Balanced,63.008646800552235,Patient Flow and Capacity Management,13.496594519429728,simulated
+98,Spain,Balanced,62.987091554399264,Quality Improvement and Clinical Review,13.494386490594986,simulated
+65,Sweden,Balanced,62.70578526559831,Workforce Recruitment and Retention,13.46557065649787,simulated
+170,Türkiye,Balanced,62.44183255813477,Workforce Recruitment and Retention,13.438532450348362,simulated
+97,Spain,Balanced,62.318414329215656,Patient Flow and Capacity Management,13.42589000561578,simulated
+153,South Korea,Balanced,61.3955597684902,Quality Improvement and Clinical Review,13.33135666250788,simulated
+211,Rwanda,Balanced,61.32887532558456,Infrastructure and Resource Investment,13.324525788403294,simulated
+40,Netherlands,Balanced,61.31432637555625,Workforce Recruitment and Retention,13.323035455101149,simulated
+96,Spain,Balanced,60.98289394296183,Patient Flow and Capacity Management,13.289084909477898,simulated
+25,France,Balanced,60.80490524619554,Workforce Recruitment and Retention,13.270852495339414,simulated
+195,Egypt,Balanced,60.55039445501176,Infrastructure and Resource Investment,13.24478147941603,simulated
+113,United States,Balanced,60.50898551742677,Workforce Recruitment and Retention,13.240539721861754,simulated
+62,Sweden,Balanced,60.39641981944942,Workforce Recruitment and Retention,13.229008964793481,simulated
+122,Canada,Balanced,60.23918068232879,Workforce Recruitment and Retention,13.212902048349648,simulated
+179,South Africa,Balanced,60.21282681810742,Infrastructure and Resource Investment,13.210202469245115,simulated
+106,Italy,Balanced,59.14274568640905,Patient Flow and Capacity Management,13.100587854893952,simulated
+169,Türkiye,Balanced,58.91307645682632,Infrastructure and Resource Investment,13.077061504149794,simulated
+166,Mexico,Balanced,58.68228890829772,Patient Flow and Capacity Management,13.05342059751231,simulated
+26,France,Balanced,58.318319495702845,Patient Flow and Capacity Management,13.016137100387299,simulated
+178,South Africa,Balanced,58.07186567292452,Infrastructure and Resource Investment,12.990891406449737,simulated
+15,Ireland,Balanced,57.48067404185399,Quality Improvement and Clinical Review,12.930332220115352,simulated
+121,Canada,Balanced,56.01720536560677,Quality Improvement and Clinical Review,12.780420638825024,simulated
+9,United Kingdom,CareRoute Default,87.34015239948427,Workforce Recruitment and Retention,16.75081357037414,simulated
+6,United Kingdom,CareRoute Default,86.39666146074767,Workforce Recruitment and Retention,16.61550742464199,simulated
+11,United Kingdom,CareRoute Default,86.18720768150946,Workforce Recruitment and Retention,16.585469633695418,simulated
+164,Brazil,CareRoute Default,81.41709650460083,Patient Flow and Capacity Management,15.901387432624556,simulated
+182,India,CareRoute Default,81.38143950381995,Workforce Recruitment and Retention,15.896273857977523,simulated
+2,United Kingdom,CareRoute Default,80.87428867176882,Workforce Recruitment and Retention,15.82354329791345,simulated
+12,United Kingdom,CareRoute Default,79.58887945622989,Workforce Recruitment and Retention,15.639202612166057,simulated
+3,United Kingdom,CareRoute Default,79.00322022483934,Workforce Recruitment and Retention,15.555213153382255,simulated
+192,Kenya,CareRoute Default,78.71722039235507,Infrastructure and Resource Investment,15.514197883998424,simulated
+45,Austria,CareRoute Default,78.48734601529472,Patient Flow and Capacity Management,15.481231572732874,simulated
+7,United Kingdom,CareRoute Default,77.69541810488647,Workforce Recruitment and Retention,15.367661098597173,simulated
+203,Uganda,CareRoute Default,77.07908797638254,Infrastructure and Resource Investment,15.279273122875715,simulated
+181,India,CareRoute Default,77.01948978150838,Workforce Recruitment and Retention,15.270726138787225,simulated
+184,India,CareRoute Default,76.58047159461819,Workforce Recruitment and Retention,15.207766489324168,simulated
+208,Malawi,CareRoute Default,76.45471567440086,Infrastructure and Resource Investment,15.189731818116417,simulated
+1,United Kingdom,CareRoute Default,75.83735613954175,Workforce Recruitment and Retention,15.101196215109319,simulated
+8,United Kingdom,CareRoute Default,75.61984655386055,Workforce Recruitment and Retention,15.07000314001977,simulated
+10,United Kingdom,CareRoute Default,75.4234530795195,Workforce Recruitment and Retention,15.041838328924058,simulated
+5,United Kingdom,CareRoute Default,74.82945921118741,Workforce Recruitment and Retention,14.95665359888291,simulated
+28,France,CareRoute Default,74.65851422838497,Workforce Recruitment and Retention,14.932138358931356,simulated
+41,Netherlands,CareRoute Default,74.53565944731169,Workforce Recruitment and Retention,14.91451974042713,simulated
+4,United Kingdom,CareRoute Default,73.31640047072628,Workforce Recruitment and Retention,14.739665668174984,simulated
+105,Italy,CareRoute Default,73.0449379622178,Quality Improvement and Clinical Review,14.700735198120606,simulated
+187,Nigeria,CareRoute Default,72.89316366719169,Quality Improvement and Clinical Review,14.678969228742355,simulated
+135,Australia,CareRoute Default,72.49814450440199,Workforce Recruitment and Retention,14.622319484465017,simulated
+180,South Africa,CareRoute Default,71.9035633496601,Patient Flow and Capacity Management,14.537050531611241,simulated
+176,China,CareRoute Default,71.15249893039599,Workforce Recruitment and Retention,14.429340295513732,simulated
+207,Malawi,CareRoute Default,71.03998338181715,Infrastructure and Resource Investment,14.413204427549246,simulated
+202,Uganda,CareRoute Default,70.14665580265799,Infrastructure and Resource Investment,14.285092215073615,simulated
+99,Spain,CareRoute Default,70.03685432518357,Workforce Recruitment and Retention,14.269345572363243,simulated
+133,Australia,CareRoute Default,69.97336807991714,Quality Improvement and Clinical Review,14.260241002513839,simulated
+165,Mexico,CareRoute Default,68.368775500724,Workforce Recruitment and Retention,14.030126193301406,simulated
+27,France,CareRoute Default,67.96017702038523,Workforce Recruitment and Retention,13.971529037508175,simulated
+172,Türkiye,CareRoute Default,67.80800510211704,Workforce Recruitment and Retention,13.949706044934333,simulated
+191,Kenya,CareRoute Default,66.9482680616649,Infrastructure and Resource Investment,13.826411055538342,simulated
+23,France,CareRoute Default,66.60972699191784,Patient Flow and Capacity Management,13.77786084118138,simulated
+20,Ireland,CareRoute Default,66.31531464321395,Workforce Recruitment and Retention,13.735639131863836,simulated
+152,Japan,CareRoute Default,66.25668891488633,Quality Improvement and Clinical Review,13.727231609316377,simulated
+210,Rwanda,CareRoute Default,66.11556379305082,Infrastructure and Resource Investment,13.70699283910931,simulated
+161,Brazil,CareRoute Default,66.0595141878909,Patient Flow and Capacity Management,13.698954758686243,simulated
+204,Uganda,CareRoute Default,65.56437853192963,Workforce Recruitment and Retention,13.627947296428696,simulated
+24,France,CareRoute Default,65.2561599350195,Patient Flow and Capacity Management,13.583745631443204,simulated
+132,Australia,CareRoute Default,64.78224072419836,Patient Flow and Capacity Management,13.515780822061467,simulated
+48,Austria,CareRoute Default,64.56911538857122,Patient Flow and Capacity Management,13.48521649278429,simulated
+193,Egypt,CareRoute Default,64.56815785963069,Workforce Recruitment and Retention,13.48507917344708,simulated
+129,Australia,CareRoute Default,64.54625028880254,Patient Flow and Capacity Management,13.481937406155621,simulated
+197,Ethiopia,CareRoute Default,64.17521835189606,Infrastructure and Resource Investment,13.428727672744111,simulated
+212,Rwanda,CareRoute Default,63.126357828335514,Infrastructure and Resource Investment,13.27831046254428,simulated
+21,France,CareRoute Default,63.12134640759624,Workforce Recruitment and Retention,13.277591774110682,simulated
+42,Netherlands,CareRoute Default,63.008646800552235,Patient Flow and Capacity Management,13.261429510300209,simulated
+98,Spain,CareRoute Default,62.987091554399264,Quality Improvement and Clinical Review,13.25833826993157,simulated
+65,Sweden,CareRoute Default,62.70578526559831,Workforce Recruitment and Retention,13.21799610219561,simulated
+170,Türkiye,CareRoute Default,62.44183255813477,Workforce Recruitment and Retention,13.180142613586296,simulated
+97,Spain,CareRoute Default,62.318414329215656,Patient Flow and Capacity Management,13.162443190960685,simulated
+153,South Korea,CareRoute Default,61.3955597684902,Quality Improvement and Clinical Review,13.030096510609622,simulated
+211,Rwanda,CareRoute Default,61.32887532558456,Infrastructure and Resource Investment,13.020533286863204,simulated
+40,Netherlands,CareRoute Default,61.31432637555625,Workforce Recruitment and Retention,13.0184468202402,simulated
+96,Spain,CareRoute Default,60.98289394296183,Patient Flow and Capacity Management,12.970916056367649,simulated
+25,France,CareRoute Default,60.80490524619554,Workforce Recruitment and Retention,12.94539067657377,simulated
+195,Egypt,CareRoute Default,60.55039445501176,Infrastructure and Resource Investment,12.908891254281034,simulated
+113,United States,CareRoute Default,60.50898551742677,Workforce Recruitment and Retention,12.902952793705047,simulated
+62,Sweden,CareRoute Default,60.39641981944942,Workforce Recruitment and Retention,12.886809733809464,simulated
+122,Canada,CareRoute Default,60.23918068232879,Workforce Recruitment and Retention,12.864260050788097,simulated
+179,South Africa,CareRoute Default,60.21282681810742,Infrastructure and Resource Investment,12.860480640041752,simulated
+106,Italy,CareRoute Default,59.14274568640905,Patient Flow and Capacity Management,12.707020179950122,simulated
+169,Türkiye,CareRoute Default,58.91307645682632,Infrastructure and Resource Investment,12.674083288908303,simulated
+166,Mexico,CareRoute Default,58.68228890829772,Patient Flow and Capacity Management,12.640986019615827,simulated
+26,France,CareRoute Default,58.318319495702845,Patient Flow and Capacity Management,12.58878912364081,simulated
+178,South Africa,CareRoute Default,58.07186567292452,Infrastructure and Resource Investment,12.553445152128223,simulated
+15,Ireland,CareRoute Default,57.48067404185399,Quality Improvement and Clinical Review,12.468662291260083,simulated
+121,Canada,CareRoute Default,56.01720536560677,Quality Improvement and Clinical Review,12.258786077453623,simulated
+9,United Kingdom,Fully Priority-Based,87.34015239948427,Workforce Recruitment and Retention,17.89351636814012,simulated
+6,United Kingdom,Fully Priority-Based,86.39666146074767,Workforce Recruitment and Retention,17.700221874237048,simulated
+11,United Kingdom,Fully Priority-Based,86.18720768150946,Workforce Recruitment and Retention,17.657310744313378,simulated
+164,Brazil,Fully Priority-Based,81.41709650460083,Patient Flow and Capacity Management,16.68005045706929,simulated
+182,India,Fully Priority-Based,81.38143950381995,Workforce Recruitment and Retention,16.672745350430667,simulated
+2,United Kingdom,Fully Priority-Based,80.87428867176882,Workforce Recruitment and Retention,16.568844550339136,simulated
+12,United Kingdom,Fully Priority-Based,79.58887945622989,Workforce Recruitment and Retention,16.305500713557144,simulated
+3,United Kingdom,Fully Priority-Based,79.00322022483934,Workforce Recruitment and Retention,16.185515772437427,simulated
+192,Kenya,Fully Priority-Based,78.71722039235507,Infrastructure and Resource Investment,16.126922530460526,simulated
+45,Austria,Fully Priority-Based,78.48734601529472,Patient Flow and Capacity Management,16.07982780008117,simulated
+7,United Kingdom,Fully Priority-Based,77.69541810488647,Workforce Recruitment and Retention,15.917584265601596,simulated
+203,Uganda,Fully Priority-Based,77.07908797638254,Infrastructure and Resource Investment,15.791315728856656,simulated
+181,India,Fully Priority-Based,77.01948978150838,Workforce Recruitment and Retention,15.779105751587384,simulated
+184,India,Fully Priority-Based,76.58047159461819,Workforce Recruitment and Retention,15.689163395211589,simulated
+208,Malawi,Fully Priority-Based,76.45471567440086,Infrastructure and Resource Investment,15.663399579200515,simulated
+1,United Kingdom,Fully Priority-Based,75.83735613954175,Workforce Recruitment and Retention,15.536920146333234,simulated
+8,United Kingdom,Fully Priority-Based,75.61984655386055,Workforce Recruitment and Retention,15.49235861049102,simulated
+10,United Kingdom,Fully Priority-Based,75.4234530795195,Workforce Recruitment and Retention,15.452123166068574,simulated
+5,United Kingdom,Fully Priority-Based,74.82945921118741,Workforce Recruitment and Retention,15.33043069458122,simulated
+28,France,Fully Priority-Based,74.65851422838497,Workforce Recruitment and Retention,15.295408923221856,simulated
+41,Netherlands,Fully Priority-Based,74.53565944731169,Workforce Recruitment and Retention,15.27023946821582,simulated
+4,United Kingdom,Fully Priority-Based,73.31640047072628,Workforce Recruitment and Retention,15.02044793642704,simulated
+105,Italy,Fully Priority-Based,73.0449379622178,Quality Improvement and Clinical Review,14.9648329792065,simulated
+187,Nigeria,Fully Priority-Based,72.89316366719169,Quality Improvement and Clinical Review,14.93373873723757,simulated
+135,Australia,Fully Priority-Based,72.49814450440199,Workforce Recruitment and Retention,14.852810531127087,simulated
+180,South Africa,Fully Priority-Based,71.9035633496601,Patient Flow and Capacity Management,14.73099774133598,simulated
+176,China,Fully Priority-Based,71.15249893039599,Workforce Recruitment and Retention,14.577125975482394,simulated
+207,Malawi,Fully Priority-Based,71.03998338181715,Infrastructure and Resource Investment,14.55407473553313,simulated
+202,Uganda,Fully Priority-Based,70.14665580265799,Infrastructure and Resource Investment,14.37105728913937,simulated
+99,Spain,Fully Priority-Based,70.03685432518357,Workforce Recruitment and Retention,14.34856208526741,simulated
+133,Australia,Fully Priority-Based,69.97336807991714,Quality Improvement and Clinical Review,14.335555556911117,simulated
+165,Mexico,Fully Priority-Based,68.368775500724,Workforce Recruitment and Retention,14.006820115179073,simulated
+27,France,Fully Priority-Based,67.96017702038523,Workforce Recruitment and Retention,13.923109892617314,simulated
+172,Türkiye,Fully Priority-Based,67.80800510211704,Workforce Recruitment and Retention,13.891934188940395,simulated
+191,Kenya,Fully Priority-Based,66.9482680616649,Infrastructure and Resource Investment,13.715798489803266,simulated
+23,France,Fully Priority-Based,66.60972699191784,Patient Flow and Capacity Management,13.64644104072189,simulated
+20,Ireland,Fully Priority-Based,66.31531464321395,Workforce Recruitment and Retention,13.586124313125401,simulated
+152,Japan,Fully Priority-Based,66.25668891488633,Quality Improvement and Clinical Review,13.57411356662903,simulated
+210,Rwanda,Fully Priority-Based,66.11556379305082,Infrastructure and Resource Investment,13.54520103776179,simulated
+161,Brazil,Fully Priority-Based,66.0595141878909,Patient Flow and Capacity Management,13.53371806572884,simulated
+204,Uganda,Fully Priority-Based,65.56437853192963,Workforce Recruitment and Retention,13.432278833932342,simulated
+24,France,Fully Priority-Based,65.2561599350195,Patient Flow and Capacity Management,13.369133598238783,simulated
+132,Australia,Fully Priority-Based,64.78224072419836,Patient Flow and Capacity Management,13.27204101340773,simulated
+48,Austria,Fully Priority-Based,64.56911538857122,Patient Flow and Capacity Management,13.228377685868905,simulated
+193,Egypt,Fully Priority-Based,64.56815785963069,Workforce Recruitment and Retention,13.228181515387178,simulated
+129,Australia,Fully Priority-Based,64.54625028880254,Patient Flow and Capacity Management,13.223693276399379,simulated
+197,Ethiopia,Fully Priority-Based,64.17521835189606,Infrastructure and Resource Investment,13.147679371525793,simulated
+212,Rwanda,Fully Priority-Based,63.126357828335514,Infrastructure and Resource Investment,12.93279764266889,simulated
+21,France,Fully Priority-Based,63.12134640759624,Workforce Recruitment and Retention,12.931770944906608,simulated
+42,Netherlands,Fully Priority-Based,63.008646800552235,Patient Flow and Capacity Management,12.908681996605932,simulated
+98,Spain,Fully Priority-Based,62.987091554399264,Quality Improvement and Clinical Review,12.90426593893645,simulated
+65,Sweden,Fully Priority-Based,62.70578526559831,Workforce Recruitment and Retention,12.84663427074222,simulated
+170,Türkiye,Fully Priority-Based,62.44183255813477,Workforce Recruitment and Retention,12.7925578584432,simulated
+97,Spain,Fully Priority-Based,62.318414329215656,Patient Flow and Capacity Management,12.767272968978041,simulated
+153,South Korea,Fully Priority-Based,61.3955597684902,Quality Improvement and Clinical Review,12.578206282762238,simulated
+211,Rwanda,Fully Priority-Based,61.32887532558456,Infrastructure and Resource Investment,12.564544534553066,simulated
+40,Netherlands,Fully Priority-Based,61.31432637555625,Workforce Recruitment and Retention,12.561563867948777,simulated
+96,Spain,Fully Priority-Based,60.98289394296183,Patient Flow and Capacity Management,12.493662776702275,simulated
+25,France,Fully Priority-Based,60.80490524619554,Workforce Recruitment and Retention,12.457197948425305,simulated
+195,Egypt,Fully Priority-Based,60.55039445501176,Infrastructure and Resource Investment,12.40505591657854,simulated
+113,United States,Fully Priority-Based,60.50898551742677,Workforce Recruitment and Retention,12.396572401469987,simulated
+62,Sweden,Fully Priority-Based,60.39641981944942,Workforce Recruitment and Retention,12.37351088733344,simulated
+122,Canada,Fully Priority-Based,60.23918068232879,Workforce Recruitment and Retention,12.341297054445773,simulated
+179,South Africa,Fully Priority-Based,60.21282681810742,Infrastructure and Resource Investment,12.335897896236709,simulated
+106,Italy,Fully Priority-Based,59.14274568640905,Patient Flow and Capacity Management,12.11666866753438,simulated
+169,Türkiye,Fully Priority-Based,58.91307645682632,Infrastructure and Resource Investment,12.069615966046067,simulated
+166,Mexico,Fully Priority-Based,58.68228890829772,Patient Flow and Capacity Management,12.022334152771101,simulated
+26,France,Fully Priority-Based,58.318319495702845,Patient Flow and Capacity Management,11.947767158521076,simulated
+178,South Africa,Fully Priority-Based,58.07186567292452,Infrastructure and Resource Investment,11.897275770645953,simulated
+15,Ireland,Fully Priority-Based,57.48067404185399,Quality Improvement and Clinical Review,11.776157397977181,simulated
+121,Canada,Fully Priority-Based,56.01720536560677,Quality Improvement and Clinical Review,11.476334235396525,simulated
