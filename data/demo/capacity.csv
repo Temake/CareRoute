@@ -1,0 +1,20 @@
+facility_id,capacity_unit,capacity_total,capacity_available,reported_at,reported_by
+R09-P01,same-day slots,43,3,2026-11-29T01:37:42.010167+00:00,synthetic-seed
+R09-P02,same-day slots,38,4,2026-11-29T06:02:38.190362+00:00,synthetic-seed
+R09-P03,same-day slots,45,0,2026-11-29T04:23:57.958708+00:00,synthetic-seed
+R09-P04,same-day slots,47,8,2026-11-28T22:00:09.759108+00:00,synthetic-seed
+R09-P05,same-day slots,42,5,2026-11-28T23:15:50.098831+00:00,synthetic-seed
+R09-P06,same-day slots,35,1,2026-11-28T15:29:39.544020+00:00,synthetic-seed
+R09-P07,same-day slots,47,4,2026-11-29T02:11:41.924894+00:00,synthetic-seed
+R09-P08,same-day slots,47,4,2026-11-29T05:10:38.437937+00:00,synthetic-seed
+R09-P09,same-day slots,48,5,2026-11-28T22:12:56.069015+00:00,synthetic-seed
+R09-P10,same-day slots,37,6,2026-11-29T07:54:08.034676+00:00,synthetic-seed
+R09-P11,same-day slots,41,5,2026-11-28T23:57:15.637636+00:00,synthetic-seed
+R09-G01,beds,364,11,2026-11-29T01:59:11.073658+00:00,synthetic-seed
+R09-G02,beds,269,3,2026-11-28T16:17:21.617728+00:00,synthetic-seed
+R09-G03,beds,340,42,2026-11-28T16:32:55.484214+00:00,synthetic-seed
+R09-G04,beds,200,21,2026-11-28T17:00:41.282835+00:00,synthetic-seed
+R09-G05,beds,343,53,2026-11-25T04:17:01.919530+00:00,synthetic-seed
+R09-S01,beds,627,12,2026-11-29T06:54:32.514635+00:00,synthetic-seed
+R09-S02,beds,646,13,2026-11-28T16:18:59.048848+00:00,synthetic-seed
+R09-S02,beds,646,696,2026-11-28T16:18:59.048848+00:00,synthetic-seed
