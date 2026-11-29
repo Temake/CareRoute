@@ -1,0 +1,6 @@
+Dataset,Total Rows,Total Columns,Missing Values,Duplicate Rows,Completeness (%)
+Country,32,9,0,0,100.0
+Date,28,9,0,0,100.0
+Health System,212,7,0,0,100.0
+Health Performance,5936,17,0,0,100.0
+Workforce,1484,10,0,0,100.0

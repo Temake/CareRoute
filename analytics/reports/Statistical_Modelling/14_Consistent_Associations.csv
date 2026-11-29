@@ -1,0 +1,4 @@
+Outcome,Variable,Pooled_Coefficient,Pooled_P_Value,FE_Coefficient,FE_P_Value,Sign_Consistent,Significant_Both,Consistent_Association,Indicator
+ICU Occupancy,beds_per_1000,-0.42497626027140956,0.001721747645245931,-2.218272094669384,0.03761056582435949,True,True,True,Bed Density
+ICU Occupancy,cancer_incidence_per_100k,0.006184343754184336,0.014330192765420706,0.03252837584350064,0.032445350605509356,True,True,True,Cancer Incidence
+ED Performance,cancer_incidence_per_100k,0.01095501990653766,0.011291518389485798,0.03231529930954195,0.03758507521634743,True,True,True,Cancer Incidence

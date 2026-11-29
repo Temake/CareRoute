@@ -1,0 +1,13 @@
+Dataset,ID Column,Total Records,Unique IDs,Missing IDs,Repeated IDs,Unique Key Candidate
+Country,country_id,32,32,0,0,Yes
+Date,date_id,28,28,0,0,Yes
+Health System,system_id,212,212,0,0,Yes
+Health System,country_id,212,32,0,180,No
+Health Performance,perf_id,5936,5936,0,0,Yes
+Health Performance,system_id,5936,212,0,5724,No
+Health Performance,country_id,5936,32,0,5904,No
+Health Performance,date_id,5936,28,0,5908,No
+Workforce,workforce_id,1484,1484,0,0,Yes
+Workforce,system_id,1484,212,0,1272,No
+Workforce,country_id,1484,32,0,1452,No
+Workforce,date_id,1484,7,0,1477,No
