@@ -1,0 +1,42 @@
+[
+    {
+        "id": "F01",
+        "title": "Persistent Healthcare Pressure",
+        "value": 62.66,
+        "unit": "index_points",
+        "statement": "Average healthcare pressure peaked at 78.01 in 2022 before declining to 62.66 in 2024. Pressure remained 16.18 points above the pre-pandemic baseline.",
+        "caveat": "Based on synthetic scenario data and the CareRoute weighted composite pressure index."
+    },
+    {
+        "id": "F02",
+        "title": "Incomplete Healthcare Recovery",
+        "value": 1,
+        "unit": "regions",
+        "statement": "Only 1 of 212 healthcare regions returned to or improved beyond their pre-pandemic composite pressure baseline.",
+        "caveat": "Recovery is measured using the composite pressure index and does not imply recovery across every individual healthcare metric."
+    },
+    {
+        "id": "F03",
+        "title": "Priority Intervention Regions",
+        "value": 71,
+        "unit": "regions",
+        "statement": "71 of 212 healthcare regions (33.49%) were classified as requiring priority intervention based on elevated pressure and limited recovery.",
+        "caveat": "Classification depends on the selected CareRoute index thresholds and weights."
+    },
+    {
+        "id": "F04",
+        "title": "Workforce Investment Priority",
+        "value": 49.39,
+        "unit": "%",
+        "statement": "Workforce recruitment and retention was recommended for 34 priority regions and received 49.39% of the illustrative CareRoute resource budget.",
+        "caveat": "The allocation is a simulated policy scenario, not an observed expenditure or a proven intervention effect."
+    },
+    {
+        "id": "F05",
+        "title": "Highest Allocation Priority",
+        "value": 87.34,
+        "unit": "index_points",
+        "statement": "United Kingdom Region 09 ranked first for resource allocation, with a pressure index of 81.91 and recovery index of 12.05. The recommended intervention is Workforce Recruitment and Retention.",
+        "caveat": "The healthcare region is fictional and the ranking is based on synthetic data."
+    }
+]
