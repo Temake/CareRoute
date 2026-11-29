@@ -1,0 +1,6 @@
+Scenario,Spearman_Rank_Correlation,Top25_Overlap,Top25_Retention_pct,High_or_Critical_Regions,Critical_Regions
+Original HRPI,1.0,25,100.0,117,25
+Equal Weights,0.9584555531345994,17,68.0,114,22
+Operational Focus,0.9777227255152124,21,84.0,123,20
+Workforce Focus,0.9778322982696321,23,92.0,109,30
+Resource Focus,0.9537275517542346,14,56.00000000000001,96,24

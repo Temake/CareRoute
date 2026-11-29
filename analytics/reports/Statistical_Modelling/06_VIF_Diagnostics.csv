@@ -1,0 +1,12 @@
+Variable,Indicator,VIF,Status
+cardiovascular_prevalence_pct,Cardiovascular,7.963025360526255,Investigate
+nurses_per_1000,Nurse Density,6.826932254703552,Investigate
+cancer_incidence_per_100k,Cancer Incidence,6.572070532363138,Investigate
+health_spend_per_capita_usd,Health Spending,5.385767169833298,Investigate
+doctors_per_1000,Doctor Density,4.431177704839667,Acceptable
+international_recruit_pct,International Recruitment,3.1954221222924346,Acceptable
+vacancy_rate_pct,Vacancy Rate,2.1442803422766232,Acceptable
+beds_per_1000,Bed Density,1.9303392386945184,Acceptable
+burnout_index,Burnout,1.9060794835895507,Acceptable
+respiratory_illness_pct,Respiratory Illness,1.4770706361240387,Acceptable
+diabetes_prevalence_pct,Diabetes,1.2277994117008941,Acceptable

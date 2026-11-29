@@ -1,0 +1,11 @@
+Validation_Check,Status
+Expected healthcare regions,PASS
+Unique healthcare region IDs,PASS
+HRPI within valid boundaries,PASS
+HRRI within valid boundaries,PASS
+Recovery scores complete,PASS
+Strategic classifications complete,PASS
+Intervention recommendations complete,PASS
+Recovery distribution reconciled,PASS
+Strategic segmentation reconciled,PASS
+Priority intervention totals reconciled,PASS

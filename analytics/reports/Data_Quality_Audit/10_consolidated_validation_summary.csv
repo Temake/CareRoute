@@ -1,0 +1,12 @@
+Validation Check,Issues,Status
+Missing values,0,PASS
+Duplicate rows,0,PASS
+Primary key integrity,0,PASS
+Foreign key integrity,0,PASS
+Duplicate system-date pairs,0,PASS
+Reporting coverage,0,PASS
+Country-system consistency,0,PASS
+Numerical boundaries,0,PASS
+Pandemic phase classification,0,PASS
+Workforce reporting quarter,0,PASS
+Workforce survey year,0,PASS

@@ -1,0 +1,4 @@
+Analysis_Level,Observations,Pearson_Correlation,Spearman_Correlation
+All region-year observations,1484,0.5798040531402182,0.5950942772052635
+Country-year averages,224,0.5888508653151979,0.5960755956830818
+2024 regional observations,212,0.49115484502565776,0.4607680299076139

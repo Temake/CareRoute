@@ -1,0 +1,11 @@
+Dimension,Indicator,Pressure_Direction,Dimension_Weight_pct,Indicator_Weight_pct
+Operational_Pressure,icu_occupancy_pct,higher,40.0,13.333333333333334
+Operational_Pressure,ed_4hr_pct,lower,40.0,13.333333333333334
+Operational_Pressure,elective_wait_weeks,higher,40.0,13.333333333333334
+Workforce_Pressure,vacancy_rate_pct,higher,30.0,15.0
+Workforce_Pressure,burnout_index,higher,30.0,15.0
+Resource_Scarcity,beds_per_1000,lower,20.0,6.666666666666667
+Resource_Scarcity,doctors_per_1000,lower,20.0,6.666666666666667
+Resource_Scarcity,nurses_per_1000,lower,20.0,6.666666666666667
+Health_Outcome_Pressure,excess_mortality_per_100k,higher,10.0,5.0
+Health_Outcome_Pressure,readmission_30d_pct,higher,10.0,5.0
