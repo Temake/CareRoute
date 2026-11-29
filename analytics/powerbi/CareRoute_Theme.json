@@ -1,0 +1,22 @@
+{
+  "name": "CareRoute Healthcare Intelligence",
+  "dataColors": [
+    "#0F766E",
+    "#0F172A",
+    "#2563EB",
+    "#D97706",
+    "#DC2626",
+    "#16A34A",
+    "#64748B",
+    "#14B8A6"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0F172A",
+  "tableAccent": "#0F766E",
+  "good": "#16A34A",
+  "neutral": "#D97706",
+  "bad": "#DC2626",
+  "maximum": "#DC2626",
+  "center": "#D97706",
+  "minimum": "#0F766E"
+}
