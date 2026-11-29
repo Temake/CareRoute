@@ -1,0 +1,20 @@
+facility_id,system_id,name,tier,x_km,y_km,operating_status,storage,contact,verified,updated_at
+R09-P01,9,Ashvale Primary Care Centre,primary,12.5,24.0,open,ambient;cold_chain,0300 555 5111,true,2026-11-29T01:37:42.010167+00:00
+R09-P02,9,Brindlecote Health Centre,primary,22.0,27.5,open,ambient;cold_chain,0300 555 7063,true,2026-11-29T06:02:38.190362+00:00
+R09-P03,9,Calderwick Medical Centre,primary,31.0,22.0,open,ambient;cold_chain,0300 555 8735,true,2026-11-29T04:23:57.958708+00:00
+R09-P04,9,Dunmere Health Centre,primary,37.5,14.0,open,ambient;cold_chain,0300 555 3273,true,2026-11-28T22:00:09.759108+00:00
+R09-P05,9,Elmsworth Primary Care Centre,primary,26.0,8.0,open,ambient;cold_chain,0300 555 6472,true,2026-11-28T23:15:50.098831+00:00
+R09-P06,9,Fennick Cross Health Centre,primary,16.0,2.5,open,ambient;cold_chain,0300 555 9610,true,2026-11-28T15:29:39.544020+00:00
+R09-P07,9,Greyhollow Medical Centre,primary,5.0,6.0,closed,ambient;cold_chain,0300 555 9698,true,2026-11-29T02:11:41.924894+00:00
+R09-P08,9,Hallowmere Health Centre,primary,2.0,16.5,open,ambient,0300 555 9240,true,2026-11-29T05:10:38.437937+00:00
+R09-P09,9,Ivelstone Primary Care Centre,primary,9.0,13.0,open,ambient;cold_chain,0300 555 6431,true,2026-11-28T22:12:56.069015+00:00
+R09-P10,9,Juniper Vale Health Centre,primary,19.0,18.5,open,ambient;cold_chain,0300 555 4204,true,2026-11-29T07:54:08.034676+00:00
+R09-P11,9,Kestrel Park Medical Centre,primary,29.5,15.5,open,ambient;cold_chain,0300 555 4977,true,2026-11-28T23:57:15.637636+00:00
+R09-G01,9,Larchmere General Hospital,general,17.5,22.0,open,ambient;cold_chain;blood_bank,0300 555 6191,true,2026-11-29T01:59:11.073658+00:00
+R09-G02,9,Marbury Gate Hospital,general,33.0,19.0,open,ambient;cold_chain;blood_bank,0300 555 6672,true,2026-11-28T16:17:21.617728+00:00
+R09-G03,9,Oakhurst Rise General Hospital,general,22.5,4.5,open,ambient;cold_chain;blood_bank,0300 555 3083,true,2026-11-28T16:32:55.484214+00:00
+R09-G04,9,Pennyfold District Hospital,general,6.5,9.5,open,ambient;cold_chain;blood_bank,0300 555 7811,true,2026-11-28T17:00:41.282835+00:00
+R09-G05,9,Quarrybank General Hospital,general,27.0,26.5,open,ambient;cold_chain;blood_bank,0300 555 3477,false,2026-11-25T04:17:01.919530+00:00
+R09-S01,9,Ravenholt University Hospital,specialist,21.0,13.5,open,ambient;cold_chain;blood_bank,0300 555 3103,true,2026-11-29T06:54:32.514635+00:00
+R09-S02,9,Sallowmead Renal & Cardiac Centre,specialist,12.0,17.0,open,ambient;cold_chain;blood_bank,0300 555 1420,true,2026-11-28T16:18:59.048848+00:00
+R09-P99,9,Missing Coordinates Clinic,primary,,,open,ambient;cold_chain,0300 555 5111,true,2026-11-29T01:37:42.010167+00:00
