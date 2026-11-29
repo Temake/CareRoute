@@ -1,0 +1,11 @@
+Validation_Check,Status
+Expected priority regions,PASS
+Unique healthcare region IDs,PASS
+Priority weights sum to one,PASS
+Five allocation scenarios,PASS
+All scenarios cover 71 regions,PASS
+No duplicate scenario-region pairs,PASS
+All scenario budgets reconciled,PASS
+No negative resource allocations,PASS
+All intervention recommendations complete,PASS
+Intervention budget reconciled,PASS

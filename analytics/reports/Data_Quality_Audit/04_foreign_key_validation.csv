@@ -1,0 +1,8 @@
+Child Table,Foreign Key,Parent Table,Records Checked,Orphan Records,Status
+Health System,country_id,Country,212,0,PASS
+Health Performance,country_id,Country,5936,0,PASS
+Health Performance,system_id,Health System,5936,0,PASS
+Health Performance,date_id,Date,5936,0,PASS
+Workforce,country_id,Country,1484,0,PASS
+Workforce,system_id,Health System,1484,0,PASS
+Workforce,date_id,Date,1484,0,PASS

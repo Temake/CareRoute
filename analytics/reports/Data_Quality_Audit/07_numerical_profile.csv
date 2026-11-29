@@ -1,0 +1,20 @@
+Indicator,Dataset,count,mean,std,min,25%,50%,75%,max,Median,Negative Values
+beds_per_1000,Health Performance,5936.0,3.745,3.02,0.24,2.15,2.855,3.92,14.6,2.855,0
+icu_occupancy_pct,Health Performance,5936.0,75.01,7.888,42.8,70.3,75.5,80.3,94.2,75.5,0
+ed_4hr_pct,Health Performance,5936.0,74.36,9.985,31.8,68.2,75.6,82.3,92.6,75.6,0
+elective_wait_weeks,Health Performance,5936.0,12.372,4.68,4.2,8.9,11.5,14.9,45.2,11.5,0
+excess_mortality_per_100k,Health Performance,5936.0,11.339,14.28,-15.5,0.9,7.7,18.4,100.1,7.7,1148
+mortality_per_1000,Health Performance,5936.0,8.666,1.915,4.53,7.07,8.78,9.86,14.64,8.78,0
+readmission_30d_pct,Health Performance,5936.0,13.243,1.969,7.8,11.8,13.1,14.5,21.2,13.1,0
+avg_length_of_stay_days,Health Performance,5936.0,7.326,3.196,3.4,5.2,6.4,8.3,21.7,6.4,0
+cardiovascular_prevalence_pct,Health Performance,5936.0,9.017,3.05,1.72,7.64,9.77,11.052,14.45,9.77,0
+diabetes_prevalence_pct,Health Performance,5936.0,7.344,3.457,1.15,5.25,6.66,8.112,21.77,6.66,0
+cancer_incidence_per_100k,Health Performance,5936.0,545.894,244.249,34.9,483.375,642.3,712.325,895.7,642.3,0
+respiratory_illness_pct,Health Performance,5936.0,9.353,1.598,3.76,8.45,9.445,10.39,14.69,9.445,0
+health_spend_per_capita_usd,Health Performance,5936.0,4761.475,3331.709,23.0,2550.5,5125.5,6479.5,13988.0,5125.5,0
+survey_year,Workforce,1484.0,2021.0,2.001,2018.0,2019.0,2021.0,2023.0,2024.0,2021.0,0
+doctors_per_1000,Workforce,1484.0,3.047,1.493,0.05,2.338,3.32,4.23,6.17,3.32,0
+nurses_per_1000,Workforce,1484.0,9.104,4.963,0.54,5.748,9.915,12.54,21.06,9.915,0
+vacancy_rate_pct,Workforce,1484.0,8.623,3.098,2.8,6.4,8.0,10.2,25.6,8.0,0
+burnout_index,Workforce,1484.0,65.197,6.252,48.1,60.7,65.3,69.6,86.2,65.3,0
+international_recruit_pct,Workforce,1484.0,15.935,14.693,0.3,1.9,10.6,28.5,51.5,10.6,0
