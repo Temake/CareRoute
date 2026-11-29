@@ -25,4 +25,36 @@ CareRoute turns regional healthcare pressure analysis into facility-level action
 2. Commit small, push, open a pull request; one teammate reviews before merge.
 3. Never commit `.env` files, credentials or real patient data.
 
-Setup and deployment instructions will be added as the app is built.
+## Local setup
+
+Requires Python 3.12+ and Node 20+.
+
+```bash
+# API
+cd api
+python -m venv .venv && source .venv/Scripts/activate      # macOS/Linux: .venv/bin/activate
+pip install -r requirements-dev.txt
+cp .env.example .env                                        # omit DATABASE_URL to use local SQLite
+python -m seed.generate_demo                                # regenerate synthetic demo CSVs (deterministic)
+python -m pipeline.load --reset                             # validate → quarantine → load analytics + demo data
+uvicorn app.main:app --reload --port 8000                   # docs at http://localhost:8000/docs
+pytest
+
+# Web
+cd web
+cp .env.example .env.local
+npm install && npm run dev                                  # http://localhost:3000
+```
+
+The loader rebases demo timestamps and expiry dates to load time so freshness states (recent / ageing / unverified) are reproducible. Invalid rows are quarantined with a reason; see `GET /api/data-quality`.
+
+## Deployment (Vercel + Neon)
+
+Two Vercel projects from this repo:
+
+| Project | Root directory | Environment variables |
+|---|---|---|
+| `careroute-api` (FastAPI, entrypoint `api/index.py`) | `api` | `DATABASE_URL` (Neon **pooled** connection string), `CORS_ORIGINS` (web URL), `CORS_ORIGIN_REGEX` (optional, preview URLs) |
+| `careroute-web` (Next.js) | `web` | `NEXT_PUBLIC_API_URL` (API URL) |
+
+The database is seeded from a local machine: set `DATABASE_URL` in `api/.env` to the Neon URL and run `python -m pipeline.load --reset` (uses Postgres `COPY`, ~1 min). The API never writes analytics data at runtime.

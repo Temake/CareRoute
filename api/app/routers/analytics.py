@@ -3,13 +3,23 @@ from sqlmodel import Session, select
 
 from ..config import DATA_LABELS
 from ..db import get_session
-from ..models import (Finding, PressureScore, Recovery, Region, RegionalIntelligence, RegionalMetric,
+from ..models import (Finding, Forecast, PressureScore, Recovery, Region, RegionalIntelligence, RegionalMetric,
                       ResourceAllocation)
 
 router = APIRouter(prefix="/api", tags=["analytics"])
 
 TREND_METRICS = ["icu_occupancy", "ed_4h_pct", "elective_wait_median", "vacancy_rate", "burnout_rate"]
 SOURCE = "analytics/outputs (CareRoute analytics notebooks 01–06)"
+DIMENSION_WEIGHTS = {"operational_pressure": 0.40, "workforce_pressure": 0.30, "resource_scarcity": 0.20,
+                     "health_outcome_pressure": 0.10}
+DIMENSION_INDICATORS = {
+    "operational_pressure": ["icu_score", "ed_score", "elective_score"],
+    "workforce_pressure": ["vacancy_score", "burnout_score"],
+    "resource_scarcity": ["beds_score", "doctors_score", "nurses_score"],
+    "health_outcome_pressure": ["excess_mortality_score", "readmission_score"],
+}
+FORECAST_NOTE = ("Historical held-out predictions for 2024 compared with actual simulated values — not future "
+                 "projections. Prediction intervals were not estimated.")
 
 
 def labelled(data):
@@ -49,7 +59,10 @@ def region(system_id: int, s: Session = Depends(get_session)):
         trends.setdefault(m.metric, {"unit": m.unit, "points": []})["points"].append(
             {"period": f"{m.year} Q{m.quarter}" if m.quarter else str(m.year), "value": m.value})
     alloc = s.get(ResourceAllocation, system_id)
+    forecast = s.exec(select(Forecast).where(Forecast.system_id == system_id)).all()
     return labelled({
+        "weights": {"dimensions": DIMENSION_WEIGHTS, "dimension_indicators": DIMENSION_INDICATORS},
+        "forecast": {"rows": [f.model_dump() for f in forecast], "note": FORECAST_NOTE},
         "region": reg.model_dump(),
         "intelligence": intel.model_dump(),
         "pressure": [p.model_dump() for p in pressure],

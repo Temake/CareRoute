@@ -21,6 +21,7 @@ def _db_url() -> str:
 
 DATABASE_URL = _db_url()
 CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
+CORS_ORIGIN_REGEX = os.getenv("CORS_ORIGIN_REGEX") or None
 
 DEMO_SYSTEM_ID = 9
 FRESH_HOURS = 24

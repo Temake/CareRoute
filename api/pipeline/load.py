@@ -11,7 +11,7 @@ from sqlmodel import Session
 from app.catalog import ITEMS, SERVICES, TIERS
 from app.config import ANALYTICS_DIR, DEMO_DIR
 from app.db import engine, init_db
-from app.models import (CapacitySnapshot, Facility, FacilityService, Finding, InventoryItem, LoadRun,
+from app.models import (CapacitySnapshot, Facility, FacilityService, Finding, Forecast, InventoryItem, LoadRun,
                         PressureScore, QuarantinedRow, Recovery, Region, RegionalIntelligence, RegionalMetric,
                         ResourceAllocation)
 
@@ -22,6 +22,17 @@ NOW = NOW_TZ.replace(tzinfo=None)
 def read_csv(path):
     with open(path, encoding="utf-8-sig", newline="") as f:
         return [{k: (v if v != "" else None) for k, v in r.items()} for r in csv.DictReader(f)]
+
+
+def bulk_insert(s, model, rows):
+    if s.bind.dialect.name != "postgresql":
+        s.execute(insert(model), rows)
+        return
+    cols = [c for c in rows[0] if not (c == "id" and rows[0][c] is None)]
+    cur = s.connection().connection.driver_connection.cursor()
+    with cur.copy(f'COPY "{model.__tablename__}" ({", ".join(cols)}) FROM STDIN') as cp:
+        for r in rows:
+            cp.write_row([r[c] for c in cols])
 
 
 def to_bool(v):
@@ -57,7 +68,7 @@ class Loader:
                 self.s.add(QuarantinedRow(source_file=path.name, row_number=i, raw=json.dumps(raw), reason=reason, loaded_at=NOW))
         self.s.execute(delete(model))
         if good:
-            self.s.execute(insert(model), good)
+            bulk_insert(self.s, model, good)
         self.s.add(LoadRun(source_file=path.name, layer=layer, rows_read=len(rows), rows_loaded=len(good), rows_quarantined=bad, loaded_at=NOW))
         print(f"  {path.name:28} read {len(rows):>6}  loaded {len(good):>6}  quarantined {bad}")
         return good
@@ -77,6 +88,7 @@ def load_analytics(ld):
     ld.run(ANALYTICS_DIR / "regions.csv", Region, "analytics", key=lambda o: o.system_id)
     ld.run(ANALYTICS_DIR / "regional_metrics.csv", RegionalMetric, "analytics", key=lambda o: (o.system_id, o.year, o.quarter, o.metric))
     ld.run(ANALYTICS_DIR / "pressure_scores.csv", PressureScore, "analytics", key=lambda o: (o.system_id, o.year))
+    ld.run(ANALYTICS_DIR / "forecast.csv", Forecast, "analytics", key=lambda o: (o.system_id, o.metric, o.period))
     ld.run(ANALYTICS_DIR / "recovery.csv", Recovery, "analytics", key=lambda o: (o.system_id, o.metric))
     ld.run(ANALYTICS_DIR / "regional_intelligence.csv", RegionalIntelligence, "analytics", key=lambda o: o.system_id)
     ld.run(ANALYTICS_DIR / "resource_allocation.csv", ResourceAllocation, "analytics", key=lambda o: o.system_id)

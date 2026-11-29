@@ -36,9 +36,41 @@ class PressureScore(SQLModel, table=True):
     elective_score: float
     vacancy_score: float
     burnout_score: float
+    beds_score: float
+    doctors_score: float
+    nurses_score: float
+    excess_mortality_score: float
+    readmission_score: float
+    operational_pressure: float
+    workforce_pressure: float
+    resource_scarcity: float
+    health_outcome_pressure: float
     pressure_index: float
+    pressure_level: str
+    dominant_pressure: str
     components_available: int
+    total_components_available: int
+    reconciliation_error: float
     weighting: str
+
+
+class Forecast(SQLModel, table=True):
+    system_id: int = Field(primary_key=True)
+    metric: str = Field(primary_key=True)
+    period: int = Field(primary_key=True)
+    predicted: float
+    actual: float
+    benchmark_prediction: float
+    forecast_error: float
+    model: str
+    mae: float
+    rmse: float
+    r_squared: float
+    benchmark_rmse: float
+    rmse_improvement_pct: float
+    prediction_type: str
+    is_future_forecast: bool
+    scenario_flag: str
 
 
 class Recovery(SQLModel, table=True):
