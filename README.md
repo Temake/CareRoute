@@ -54,7 +54,34 @@ Two Vercel projects from this repo:
 
 | Project | Root directory | Environment variables |
 |---|---|---|
-| `careroute-api` (FastAPI, entrypoint `api/index.py`) | `api` | `DATABASE_URL` (Neon **pooled** connection string), `CORS_ORIGINS` (web URL), `CORS_ORIGIN_REGEX` (optional, preview URLs) |
-| `careroute-web` (Next.js) | `web` | `NEXT_PUBLIC_API_URL` (API URL) |
+| `careroute-api` (FastAPI, entrypoint `api/index.py`) | `api` | `DATABASE_URL` (Neon **pooled** connection string), `SECRET_KEY` (long random string — signs sessions and hashes referral codes), `CORS_ORIGINS` (web URL), `CORS_ORIGIN_REGEX` (optional, preview URLs) |
+| `careroute-web` (Next.js) | `web` | `API_URL` (API URL, no trailing slash) — used by server rendering and by the `/api/*` rewrite |
 
-The database is seeded from a local machine: set `DATABASE_URL` in `api/.env` to the Neon URL and run `python -m pipeline.load --reset` (uses Postgres `COPY`, ~1 min). The API never writes analytics data at runtime.
+The web app proxies `/api/*` to the API, so the browser only talks to one origin and the httpOnly session cookie stays first-party. Changing `API_URL` requires a redeploy of the web project (rewrites are fixed at build time).
+
+The database is seeded from a local machine: set `DATABASE_URL` in `api/.env` to the Neon URL and run `python -m pipeline.load --reset` (uses Postgres `COPY`, ~1 min). This also creates the demo accounts. The API never writes analytics data at runtime.
+
+## Demo accounts (synthetic)
+
+Password for all accounts: `careroute2026` (override with `DEMO_PASSWORD` when running the loader).
+
+| Username | Role | Facility | Use it to |
+|---|---|---|---|
+| `nurse.ashvale` | Referring clinician | Ashvale Primary Care Centre | Create and revoke referrals |
+| `dr.ravenholt` | Receiving clinician | Ravenholt University Hospital | Open referrals with code + DOB + ID check |
+| `dr.larchmere` | Receiving clinician | Larchmere General Hospital | Show that a referral for another facility is refused |
+| `admin.marbury` | Facility administrator | Marbury Gate Hospital | Confirm own facility status and stock |
+| `planner.r09` | Regional supply planner | All of Region 09 | Run the optimizer and approve/reject transfers |
+
+## App map
+
+| Route | Audience | Purpose |
+|---|---|---|
+| `/` | Public | Landing page with live impact figures |
+| `/overview`, `/regions`, `/regions/[id]` | Public | Regional pressure, recovery and findings (simulated official data) |
+| `/find` | Public | Service-readiness facility matching |
+| `/referrals` | Clinicians | Create / receive structured referrals |
+| `/operations` | Staff | Capacity, stock, freshness, audit trail, data quality |
+| `/optimizer` | Staff (planner acts) | Redistribution proposals and baseline vs scenario |
+
+Design system: Montserrat (self-hosted via `@fontsource-variable/montserrat`), Lucide icons, tokens in `web/src/app/globals.css`, primitives in `web/src/components/ds.tsx`.

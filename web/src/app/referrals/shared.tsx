@@ -1,58 +1,69 @@
 "use client";
 
-import { Badge, type Tone } from "@/components/ui";
+import { AlertTriangle, Inbox, XCircle, type LucideIcon } from "lucide-react";
+import { Callout, Card, Chip, type Tone } from "@/components/ds";
 import type { FieldIssue } from "@/lib/api";
 
 export type ListRow = { id: string; patient: string; service: string; urgency: string; from: string; to: string; status: string; created_at: string; expires_at: string };
 
-export const statusTone: Record<string, Tone> = { sent: "amber", received: "green", revoked: "slate", expired: "slate" };
-export const when = (iso: string | null | undefined) => (iso ? new Date(iso.endsWith("Z") ? iso : iso + "Z").toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) : "—");
+export const statusTone: Record<string, Tone> = { sent: "warning", received: "success", revoked: "neutral", expired: "neutral" };
+export const when = (iso: string | null | undefined) =>
+  iso ? new Date(iso.endsWith("Z") ? iso : iso + "Z").toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) : "—";
 
 export function Issues({ errors, warnings }: { errors: FieldIssue[]; warnings: FieldIssue[] }) {
   if (!errors.length && !warnings.length) return null;
   return (
     <div className="space-y-2">
       {errors.length > 0 && (
-        <div className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">
-          <p className="font-medium">Required before sending</p>
-          <ul className="mt-1 list-disc pl-5">{errors.map((e, i) => <li key={i}>{e.message}</li>)}</ul>
-        </div>
+        <Callout tone="danger" icon={XCircle} title="Required before sending">
+          <ul className="list-disc space-y-0.5 pl-4">{errors.map((e, i) => <li key={i}>{e.message}</li>)}</ul>
+        </Callout>
       )}
       {warnings.length > 0 && (
-        <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-          <p className="font-medium">Check these (can still send)</p>
-          <ul className="mt-1 list-disc pl-5">{warnings.map((e, i) => <li key={i}>{e.message}</li>)}</ul>
-        </div>
+        <Callout tone="warning" icon={AlertTriangle} title="Check these (can still send)">
+          <ul className="list-disc space-y-0.5 pl-4">{warnings.map((e, i) => <li key={i}>{e.message}</li>)}</ul>
+        </Callout>
       )}
     </div>
   );
 }
 
-export function ReferralList({ rows, title, action }: { rows: ListRow[]; title: string; action?: (r: ListRow) => React.ReactNode }) {
+export function ReferralList({ rows, title, icon = Inbox, action }: { rows: ListRow[]; title: string; icon?: LucideIcon; action?: (r: ListRow) => React.ReactNode }) {
   return (
-    <section className="card overflow-x-auto p-0">
-      <h2 className="p-4 pb-2 font-medium">{title}</h2>
-      {rows.length === 0 ? <p className="px-4 pb-4 text-sm text-slate-500">None yet.</p> : (
-        <table className="w-full text-sm">
-          <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
-            <tr><th className="px-4 py-2">Patient</th><th className="px-4 py-2">Service</th><th className="px-4 py-2">From → To</th><th className="px-4 py-2">Created</th><th className="px-4 py-2">Code expires</th><th className="px-4 py-2">Status</th>{action && <th />}</tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100">
-            {rows.map((r) => (
-              <tr key={r.id}>
-                <td className="px-4 py-2">{r.patient}</td>
-                <td className="px-4 py-2">{r.service} {r.urgency === "urgent" && <Badge tone="amber">urgent</Badge>}</td>
-                <td className="px-4 py-2 text-xs">{r.from} → {r.to}</td>
-                <td className="px-4 py-2 text-xs">{when(r.created_at)}</td>
-                <td className="px-4 py-2 text-xs">{when(r.expires_at)}</td>
-                <td className="px-4 py-2"><Badge tone={statusTone[r.status] ?? "slate"}>{r.status}</Badge></td>
-                {action && <td className="px-4 py-2">{action(r)}</td>}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    <Card title={title} icon={icon} action={<Chip tone="neutral">{rows.length}</Chip>}>
+      {rows.length === 0 ? (
+        <p className="py-4 text-center text-sm text-muted">No referrals yet.</p>
+      ) : (
+        <div className="-mx-1 overflow-x-auto">
+          <table className="table min-w-[640px]">
+            <thead>
+              <tr><th>Patient</th><th>Service</th><th>Route</th><th>Created</th><th>Code expires</th><th>Status</th>{action && <th />}</tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.id}>
+                  <td>
+                    <span className="inline-flex items-center gap-2">
+                      <span className="grid h-7 w-7 place-items-center rounded-full bg-primary-50 text-[10px] font-bold text-primary-700">{r.patient.replace(/\./g, "").replace(/\s/g, "")}</span>
+                      <span className="font-semibold">{r.patient}</span>
+                    </span>
+                  </td>
+                  <td>
+                    <span className="block font-medium">{r.service}</span>
+                    {r.urgency === "urgent" && <Chip tone="warning" className="mt-0.5">urgent</Chip>}
+                  </td>
+                  <td className="text-xs text-muted">{r.from} → {r.to}</td>
+                  <td className="text-xs text-muted">{when(r.created_at)}</td>
+                  <td className="text-xs text-muted">{when(r.expires_at)}</td>
+                  <td><Chip tone={statusTone[r.status] ?? "neutral"}>{r.status}</Chip></td>
+                  {action && <td className="text-right">{action(r)}</td>}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
-      <p className="px-4 pb-3 text-xs text-slate-500">Lists show initials only. Clinical details open only through the patient&apos;s code.</p>
-    </section>
+      <p className="mt-3 text-[11px] text-faint">Lists show initials only. Clinical details open only through the patient&apos;s code.</p>
+    </Card>
   );
 }

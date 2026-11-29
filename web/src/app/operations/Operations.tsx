@@ -1,7 +1,10 @@
 "use client";
 
+import {
+  BedDouble, Building2, CalendarClock, Check, ClipboardList, Database, Download, History, PackageMinus, PackageX, Save, ShieldAlert,
+} from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { Badge, DataNote, FreshnessBadge, type Tone } from "@/components/ui";
+import { Callout, Card, Chip, DataNote, FreshnessChip, StatCard, Tabs, type Tone } from "@/components/ds";
 import { useSession } from "@/components/session";
 import { api, type Freshness } from "@/lib/api";
 
@@ -16,15 +19,22 @@ type Fac = {
 };
 type Summary = { label: string; as_of: string; kpis: Record<string, number | null>; facilities: Fac[]; stock_alerts: Stock[] };
 type Audit = { id: number; at: string; actor: string; role: string; action: string; entity: string; entity_id: string; detail: Record<string, unknown> };
-type DQ = { runs: { source_file: string; layer: string; rows_read: number; rows_loaded: number; rows_quarantined: number; loaded_at: string }[]; quarantined: { source_file: string; row_number: number; reason: string }[] };
+type DQ = {
+  runs: { source_file: string; layer: string; rows_read: number; rows_loaded: number; rows_quarantined: number; loaded_at: string }[];
+  quarantined: { source_file: string; row_number: number; reason: string }[];
+};
+type Tab = "facilities" | "stock" | "audit" | "quality";
 
-const stockTone: Record<string, Tone> = { expired: "red", out: "red", low: "amber", ok: "green" };
+const stockTone: Record<string, Tone> = { expired: "danger", out: "danger", low: "warning", ok: "success" };
+const when = (iso: string) => new Date(iso.endsWith("Z") ? iso : iso + "Z").toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+const miniInput = "w-20 rounded-full border border-line bg-surface px-3 py-1.5 text-xs outline-none focus:border-primary-400 focus:ring-4 focus:ring-primary-100";
 
 export default function Operations() {
   const [data, setData] = useState<Summary | null>(null);
   const [auditLog, setAudit] = useState<Audit[]>([]);
   const [dq, setDq] = useState<DQ | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [tab, setTab] = useState<Tab>("facilities");
   const { user } = useSession();
   const canEdit = (facilityId: string) => user?.role === "planner" || (user?.role === "facility_admin" && user.facility_id === facilityId);
 
@@ -60,84 +70,108 @@ export default function Operations() {
     } catch (e) { alert(e instanceof Error ? e.message : "Update failed"); }
   }
 
-  if (error) return <div className="card border-rose-200 bg-rose-50 text-sm text-rose-800">Could not load operations data: {error}. Nothing is shown rather than guessing.</div>;
-  if (!data) return <div className="card text-sm text-slate-500">Loading…</div>;
+  if (error) return <Callout tone="danger" icon={ShieldAlert} title="Could not load operations data">{error}. Nothing is shown rather than guessing.</Callout>;
+  if (!data) return <div className="grid gap-4 sm:grid-cols-3"><div className="card h-32 animate-pulse" /><div className="card h-32 animate-pulse" /><div className="card h-32 animate-pulse" /></div>;
   const k = data.kpis;
+  const n = (v: number | null) => v ?? 0;
+  const quarantinedTotal = dq?.runs.reduce((a, r) => a + r.rows_quarantined, 0) ?? 0;
+  const scope = user?.role === "facility_admin" ? "You can update your own facility." : user?.role === "planner" ? "You can update any facility in the region." : "Read-only view for your role.";
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-slate-600">{user?.role === "facility_admin" ? "You can update your own facility. " : user?.role === "planner" ? "You can update any facility in the region. " : "Read-only view for your role. "}Updates are recorded in the audit trail.</p>
-        <a href="/api/ops/export.csv" className="rounded-md border border-brand-600 px-3 py-1.5 text-sm text-brand-700 hover:bg-brand-50">Export operational summary (CSV)</a>
+        <Chip tone="primary" icon={ShieldAlert} className="!whitespace-normal">{scope} Updates are recorded in the audit trail.</Chip>
+        <a href="/api/ops/export.csv" className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-semibold text-ink hover:bg-subtle">
+          <Download className="h-4 w-4" />Export summary (CSV)
+        </a>
       </div>
 
-      <section className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-7">
-        {([
-          ["Facilities", k.facilities, "slate"], ["Closed", k.closed, "slate"], ["Unverified data", k.unverified, k.unverified ? "red" : "green"],
-          ["Stockouts", k.stockouts, k.stockouts ? "red" : "green"], ["Low stock", k.low_stock, k.low_stock ? "amber" : "green"],
-          ["Near expiry (≤30d)", k.near_expiry, k.near_expiry ? "amber" : "green"], ["Hospital bed occupancy", k.bed_occupancy_pct === null ? "—" : `${k.bed_occupancy_pct}%`, "slate"],
-        ] as [string, number | string, Tone][]).map(([name, v, tone]) => (
-          <div key={name} className="card p-4">
-            <p className="text-xs text-slate-500">{name}</p>
-            <p className={`mt-1 text-2xl font-semibold ${tone === "red" ? "text-rose-700" : tone === "amber" ? "text-amber-700" : "text-brand-900"}`}>{v}</p>
-          </div>
-        ))}
-      </section>
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
+        <StatCard label="Facilities" value={n(k.facilities)} icon={Building2} delta={k.closed ? `${k.closed} closed` : undefined} deltaTone="neutral" />
+        <StatCard label="Unverified data" value={n(k.unverified)} icon={ShieldAlert} tone={k.unverified ? "danger" : "success"} delta={k.unverified ? "confirm" : "all fresh"} deltaTone={k.unverified ? "danger" : "success"} />
+        <StatCard label="Stockouts" value={n(k.stockouts)} icon={PackageX} tone={k.stockouts ? "danger" : "success"} />
+        <StatCard label="Low stock" value={n(k.low_stock)} icon={PackageMinus} tone={k.low_stock ? "warning" : "success"} />
+        <StatCard label="Near expiry" value={n(k.near_expiry)} unit="≤30 days" icon={CalendarClock} tone={k.near_expiry ? "warning" : "success"} />
+        <StatCard label="Bed occupancy" value={k.bed_occupancy_pct === null ? "—" : `${k.bed_occupancy_pct}%`} icon={BedDouble} tone={n(k.bed_occupancy_pct) >= 92 ? "warning" : "primary"} />
+      </div>
 
-      <section className="card overflow-x-auto p-0">
-        <h2 className="p-4 pb-2 font-medium">Facilities</h2>
-        <table className="w-full text-sm">
-          <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
-            <tr><th className="px-4 py-2">Facility</th><th className="px-4 py-2">Status</th><th className="px-4 py-2">Capacity</th><th className="px-4 py-2">Stock alerts</th><th className="px-4 py-2">Confirm current status</th></tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100">
-            {data.facilities.map((f) => <FacilityRow key={f.id} f={f} onConfirm={confirm} editable={canEdit(f.id)} />)}
-          </tbody>
-        </table>
-      </section>
+      <Tabs<Tab> value={tab} onChange={setTab} items={[
+        { value: "facilities", label: "Facilities", icon: Building2, count: data.facilities.length },
+        { value: "stock", label: "Supply alerts", icon: PackageMinus, count: data.stock_alerts.length },
+        { value: "audit", label: "Audit trail", icon: History, count: auditLog.length },
+        { value: "quality", label: "Data quality", icon: Database, count: quarantinedTotal },
+      ]} />
 
-      <section className="card overflow-x-auto p-0">
-        <h2 className="p-4 pb-2 font-medium">Essential-supply alerts</h2>
-        <table className="w-full text-sm">
-          <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
-            <tr><th className="px-4 py-2">Facility</th><th className="px-4 py-2">Item</th><th className="px-4 py-2 text-right">On hand</th><th className="px-4 py-2 text-right">Reorder / target</th><th className="px-4 py-2">Status</th><th className="px-4 py-2">Expiry</th><th className="px-4 py-2">Update count</th></tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100">
-            {data.stock_alerts.map((s) => <StockRow key={s.id} s={s} onUpdate={updateStock} editable={canEdit(s.facility_id)} />)}
-          </tbody>
-        </table>
-      </section>
-
-      <section className="grid gap-4 lg:grid-cols-2">
-        <div className="card">
-          <h2 className="font-medium">Audit trail</h2>
-          <ul className="mt-2 divide-y divide-slate-100 text-sm">
-            {auditLog.length === 0 && <li className="py-2 text-slate-500">No changes recorded yet.</li>}
-            {auditLog.map((a) => (
-              <li key={a.id} className="py-2">
-                <span className="font-medium">{a.action.replace(/_/g, " ")}</span> · {a.entity} {a.entity_id}
-                <span className="block text-xs text-slate-500">{a.actor} ({a.role}) · {new Date(a.at + "Z").toLocaleString("en-GB")}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="card">
-          <h2 className="font-medium">Data pipeline quality</h2>
-          <table className="mt-2 w-full text-xs">
-            <thead className="text-left text-slate-500"><tr><th>Source</th><th className="text-right">Read</th><th className="text-right">Loaded</th><th className="text-right">Quarantined</th></tr></thead>
-            <tbody>
-              {dq?.runs.map((r) => (
-                <tr key={r.source_file}><td className="py-0.5">{r.source_file} <span className="text-slate-400">({r.layer})</span></td><td className="text-right">{r.rows_read.toLocaleString()}</td><td className="text-right">{r.rows_loaded.toLocaleString()}</td><td className={`text-right ${r.rows_quarantined ? "font-semibold text-rose-700" : ""}`}>{r.rows_quarantined}</td></tr>
-              ))}
-            </tbody>
+      {tab === "facilities" && (
+        <Card title="Facilities" icon={Building2} bodyClassName="-mx-5 overflow-x-auto px-5">
+          <table className="table min-w-[760px]">
+            <thead><tr><th>Facility</th><th>Status</th><th>Capacity</th><th>Stock alerts</th><th>Confirm current status</th></tr></thead>
+            <tbody>{data.facilities.map((f) => <FacilityRow key={f.id} f={f} onConfirm={confirm} editable={canEdit(f.id)} />)}</tbody>
           </table>
-          <h3 className="mt-3 text-xs font-medium uppercase text-slate-500">Quarantined rows</h3>
-          <ul className="mt-1 space-y-0.5 text-xs">
-            {dq?.quarantined.map((q) => <li key={`${q.source_file}-${q.row_number}`}>{q.source_file}:{q.row_number} — {q.reason}</li>)}
-          </ul>
+        </Card>
+      )}
+
+      {tab === "stock" && (
+        <Card title="Essential-supply alerts" icon={PackageMinus} bodyClassName="-mx-5 overflow-x-auto px-5">
+          <table className="table min-w-[860px]">
+            <thead><tr><th>Facility</th><th>Item</th><th className="text-right">On hand</th><th className="text-right">Reorder / target</th><th>Status</th><th>Expiry</th><th>Update count</th></tr></thead>
+            <tbody>{data.stock_alerts.map((s) => <StockRow key={s.id} s={s} onUpdate={updateStock} editable={canEdit(s.facility_id)} />)}</tbody>
+          </table>
+        </Card>
+      )}
+
+      {tab === "audit" && (
+        <Card title="Audit trail" icon={History}>
+          {auditLog.length === 0 ? <p className="text-sm text-muted">No changes recorded yet.</p> : (
+            <ul className="space-y-1">
+              {auditLog.map((a) => (
+                <li key={a.id} className="flex items-start gap-3 rounded-xl px-2 py-2.5 hover:bg-subtle">
+                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-primary-50 text-primary-600"><ClipboardList className="h-3.5 w-3.5" /></span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm"><span className="font-semibold capitalize">{a.action.replace(/_/g, " ")}</span> <span className="text-muted">· {a.entity} {a.entity_id}</span></p>
+                    <p className="text-[11px] text-muted">{a.actor} ({a.role.replace(/_/g, " ")}) · {when(a.at)}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+      )}
+
+      {tab === "quality" && (
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Card title="Pipeline load runs" icon={Database} bodyClassName="-mx-5 overflow-x-auto px-5">
+            <table className="table min-w-[460px] text-xs">
+              <thead><tr><th>Source</th><th className="text-right">Read</th><th className="text-right">Loaded</th><th className="text-right">Quarantined</th></tr></thead>
+              <tbody>
+                {dq?.runs.map((r) => (
+                  <tr key={r.source_file}>
+                    <td>{r.source_file} <span className="text-faint">({r.layer})</span></td>
+                    <td className="text-right">{r.rows_read.toLocaleString()}</td>
+                    <td className="text-right">{r.rows_loaded.toLocaleString()}</td>
+                    <td className="text-right">{r.rows_quarantined ? <Chip tone="danger">{r.rows_quarantined}</Chip> : <span className="text-faint">0</span>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Card>
+          <Card title="Quarantined rows" icon={ShieldAlert}>
+            {dq?.quarantined.length ? (
+              <ul className="space-y-2">
+                {dq.quarantined.map((q) => (
+                  <li key={`${q.source_file}-${q.row_number}`} className="rounded-xl border border-line bg-subtle/60 px-3 py-2 text-xs">
+                    <span className="font-semibold">{q.source_file}:{q.row_number}</span>
+                    <span className="block text-muted">{q.reason}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : <p className="text-sm text-muted">No rows quarantined.</p>}
+            <DataNote>Invalid rows are rejected with a reason rather than silently loaded or corrected.</DataNote>
+          </Card>
         </div>
-      </section>
-      <DataNote>{data.label} Values as of {new Date(data.as_of + "Z").toLocaleString("en-GB")}.</DataNote>
+      )}
+
+      <DataNote>{data.label} Values as of {when(data.as_of)}.</DataNote>
     </div>
   );
 }
@@ -145,23 +179,36 @@ export default function Operations() {
 function FacilityRow({ f, onConfirm, editable }: { f: Fac; onConfirm: (f: Fac, cap: string) => void; editable: boolean }) {
   const [cap, setCap] = useState("");
   const closed = f.operating_status === "closed";
+  const c = f.capacity;
+  const pctFree = c && c.capacity_total ? (c.capacity_available / c.capacity_total) * 100 : 0;
   return (
-    <tr className={f.freshness.state === "unverified" ? "bg-rose-50/40" : ""}>
-      <td className="px-4 py-2"><span className="font-medium">{f.name}</span><span className="block text-xs text-slate-500">{f.tier_label}</span></td>
-      <td className="px-4 py-2">{closed ? <Badge tone="slate">Closed</Badge> : <FreshnessBadge f={f.freshness} />}</td>
-      <td className="px-4 py-2">{f.capacity ? `${f.capacity.capacity_available} / ${f.capacity.capacity_total} ${f.capacity.capacity_unit} free` : "—"}</td>
-      <td className="px-4 py-2 space-x-1">
-        {f.alerts.low > 0 && <Badge tone="amber">{f.alerts.low} low</Badge>}
-        {f.alerts.near_expiry > 0 && <Badge tone="amber">{f.alerts.near_expiry} near expiry</Badge>}
-        {!f.alerts.low && !f.alerts.near_expiry && <span className="text-xs text-slate-400">none</span>}
-      </td>
-      <td className="px-4 py-2">
-        {!closed && editable && (
-          <div className="flex items-center gap-2">
-            <input value={cap} onChange={(e) => setCap(e.target.value.replace(/\D/g, ""))} placeholder="free now" className="w-20 rounded border border-slate-300 px-2 py-1 text-xs" />
-            <button onClick={() => { onConfirm(f, cap); setCap(""); }} className="rounded bg-brand-600 px-2 py-1 text-xs text-white hover:bg-brand-700">Confirm</button>
+    <tr className={f.freshness.state === "unverified" ? "bg-danger-50/40" : ""}>
+      <td><span className="font-semibold">{f.name}</span><span className="block text-[11px] text-muted">{f.tier_label}</span></td>
+      <td>{closed ? <Chip tone="neutral">Closed</Chip> : <FreshnessChip f={f.freshness} />}</td>
+      <td>
+        {c ? (
+          <div className="w-40">
+            <p className="text-xs"><span className="font-semibold">{c.capacity_available}</span> / {c.capacity_total} {c.capacity_unit} free</p>
+            <div className="mt-1 h-1.5 rounded-full bg-subtle"><div className={`h-1.5 rounded-full ${pctFree < 8 ? "bg-danger-600" : pctFree < 15 ? "bg-warning-600" : "bg-success-600"}`} style={{ width: `${Math.min(100, pctFree)}%` }} /></div>
           </div>
-        )}
+        ) : <span className="text-faint">—</span>}
+      </td>
+      <td>
+        <div className="flex flex-wrap gap-1">
+          {f.alerts.low > 0 && <Chip tone="warning">{f.alerts.low} low</Chip>}
+          {f.alerts.near_expiry > 0 && <Chip tone="warning">{f.alerts.near_expiry} near expiry</Chip>}
+          {!f.alerts.low && !f.alerts.near_expiry && <span className="text-xs text-faint">none</span>}
+        </div>
+      </td>
+      <td>
+        {!closed && editable ? (
+          <div className="flex items-center gap-2">
+            <input value={cap} onChange={(e) => setCap(e.target.value.replace(/\D/g, ""))} placeholder="free now" aria-label={`Free capacity at ${f.name}`} className={miniInput} />
+            <button onClick={() => { onConfirm(f, cap); setCap(""); }} className="inline-flex h-8 items-center gap-1 rounded-full bg-primary-600 px-3 text-xs font-semibold text-white hover:bg-primary-700">
+              <Check className="h-3.5 w-3.5" />Confirm
+            </button>
+          </div>
+        ) : <span className="text-xs text-faint">{closed ? "—" : "View only"}</span>}
       </td>
     </tr>
   );
@@ -171,17 +218,21 @@ function StockRow({ s, onUpdate, editable }: { s: Stock; onUpdate: (s: Stock, q:
   const [qty, setQty] = useState("");
   return (
     <tr>
-      <td className="px-4 py-2">{s.facility}</td>
-      <td className="px-4 py-2">{s.item_name}</td>
-      <td className="px-4 py-2 text-right">{s.quantity} {s.unit}</td>
-      <td className="px-4 py-2 text-right text-slate-500">{s.reorder_threshold} / {s.target_level}</td>
-      <td className="px-4 py-2"><Badge tone={stockTone[s.status]}>{s.status}</Badge></td>
-      <td className="px-4 py-2">{s.expiry_date ? <span className={s.near_expiry ? "font-medium text-amber-700" : ""}>{s.expiry_date} ({s.days_to_expiry}d)</span> : "—"}</td>
-      <td className="px-4 py-2">
-        {editable && <div className="flex items-center gap-2">
-          <input value={qty} onChange={(e) => setQty(e.target.value.replace(/\D/g, ""))} placeholder="count" className="w-16 rounded border border-slate-300 px-2 py-1 text-xs" />
-          <button onClick={() => { onUpdate(s, qty); setQty(""); }} className="rounded border border-brand-600 px-2 py-1 text-xs text-brand-700 hover:bg-brand-50">Save</button>
-        </div>}
+      <td className="font-medium">{s.facility}</td>
+      <td>{s.item_name}</td>
+      <td className="text-right font-semibold">{s.quantity} <span className="text-xs font-normal text-muted">{s.unit}</span></td>
+      <td className="text-right text-muted">{s.reorder_threshold} / {s.target_level}</td>
+      <td><Chip tone={stockTone[s.status] ?? "neutral"}>{s.status}</Chip></td>
+      <td>{s.expiry_date ? <span className={s.near_expiry ? "font-semibold text-warning-700" : ""}>{s.expiry_date} <span className="text-xs text-muted">({s.days_to_expiry}d)</span></span> : <span className="text-faint">—</span>}</td>
+      <td>
+        {editable ? (
+          <div className="flex items-center gap-2">
+            <input value={qty} onChange={(e) => setQty(e.target.value.replace(/\D/g, ""))} placeholder="count" aria-label={`New count for ${s.item_name}`} className={miniInput} />
+            <button onClick={() => { onUpdate(s, qty); setQty(""); }} className="inline-flex h-8 items-center gap-1 rounded-full border border-line bg-surface px-3 text-xs font-semibold text-primary-700 hover:bg-primary-50">
+              <Save className="h-3.5 w-3.5" />Save
+            </button>
+          </div>
+        ) : <span className="text-xs text-faint">View only</span>}
       </td>
     </tr>
   );

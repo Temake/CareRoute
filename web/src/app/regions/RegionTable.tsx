@@ -1,61 +1,71 @@
 "use client";
 
+import { Filter, Globe2, Layers, Search, Table2 } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Badge, DataNote, levelTone } from "@/components/ui";
+import { Card, Chip, DataNote, levelTone } from "@/components/ds";
 import { fmt, label, type RegionIntel } from "@/lib/api";
 
 export default function RegionTable({ rows, label: dataLabel }: { rows: RegionIntel[]; label: string }) {
   const [country, setCountry] = useState("");
   const [segment, setSegment] = useState("");
+  const [q, setQ] = useState("");
   const countries = useMemo(() => [...new Set(rows.map((r) => r.country_name))].sort(), [rows]);
   const segments = useMemo(() => [...new Set(rows.map((r) => r.strategic_segment))].sort(), [rows]);
-  const shown = rows.filter((r) => (!country || r.country_name === country) && (!segment || r.strategic_segment === segment));
+  const shown = rows.filter((r) =>
+    (!country || r.country_name === country) && (!segment || r.strategic_segment === segment) &&
+    (!q || r.region_name.toLowerCase().includes(q.toLowerCase())));
 
   return (
-    <div className="card overflow-hidden p-0">
-      <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 p-4 text-sm">
-        <select value={country} onChange={(e) => setCountry(e.target.value)} className="rounded-md border border-slate-300 px-2 py-1.5">
-          <option value="">All countries</option>
-          {countries.map((c) => <option key={c}>{c}</option>)}
-        </select>
-        <select value={segment} onChange={(e) => setSegment(e.target.value)} className="rounded-md border border-slate-300 px-2 py-1.5">
-          <option value="">All segments</option>
-          {segments.map((s) => <option key={s}>{s}</option>)}
-        </select>
-        <span className="text-slate-500">{shown.length} regions</span>
+    <Card title="All regions" icon={Table2} bodyClassName="-mx-5 -mb-5"
+      action={<Chip tone="primary" icon={Filter}>{shown.length} regions</Chip>}>
+      <div className="flex flex-wrap gap-2 px-5 pb-4">
+        <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search region" className="field rounded-full pl-9" />
+        </div>
+        <div className="relative">
+          <Globe2 className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" />
+          <select value={country} onChange={(e) => setCountry(e.target.value)} className="field w-auto rounded-full pl-9 pr-8">
+            <option value="">All countries</option>
+            {countries.map((c) => <option key={c}>{c}</option>)}
+          </select>
+        </div>
+        <div className="relative">
+          <Layers className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" />
+          <select value={segment} onChange={(e) => setSegment(e.target.value)} className="field w-auto rounded-full pl-9 pr-8">
+            <option value="">All segments</option>
+            {segments.map((s) => <option key={s}>{s}</option>)}
+          </select>
+        </div>
       </div>
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+      <div className="overflow-x-auto px-3">
+        <table className="table min-w-[860px]">
+          <thead>
             <tr>
-              <th className="px-4 py-2">Rank</th>
-              <th className="px-4 py-2">Region</th>
-              <th className="px-4 py-2 text-right">HRPI</th>
-              <th className="px-4 py-2">Dominant driver</th>
-              <th className="px-4 py-2 text-right">Recovery gap</th>
-              <th className="px-4 py-2">Segment</th>
-              <th className="px-4 py-2">Recommended intervention</th>
+              <th>Rank</th><th>Region</th><th className="!text-right">HRPI</th><th>Dominant driver</th>
+              <th className="!text-right">Recovery gap</th><th>Segment</th><th>Recommended intervention</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody>
             {shown.map((r) => (
-              <tr key={r.system_id} className="hover:bg-brand-50/50">
-                <td className="px-4 py-2 text-slate-400">{r.pressure_rank}</td>
-                <td className="px-4 py-2">
-                  <Link href={`/regions/${r.system_id}`} className="font-medium text-brand-700 hover:underline">{r.region_name}</Link>
+              <tr key={r.system_id}>
+                <td><span className="grid h-7 w-7 place-items-center rounded-lg bg-subtle text-xs font-bold text-muted">{r.pressure_rank}</span></td>
+                <td>
+                  <Link href={`/regions/${r.system_id}`} className="font-semibold text-ink hover:text-primary-600">{r.region_name}</Link>
+                  <span className="block text-[11px] text-muted">{r.country_name}</span>
                 </td>
-                <td className="px-4 py-2 text-right"><Badge tone={levelTone(r.pressure_level)}>{fmt(r.pressure_index)} · {r.pressure_level}</Badge></td>
-                <td className="px-4 py-2">{label(r.dominant_pressure)}</td>
-                <td className="px-4 py-2 text-right">{fmt(r.remaining_recovery_gap)}</td>
-                <td className="px-4 py-2">{r.strategic_segment}</td>
-                <td className="px-4 py-2 text-slate-600">{r.recommended_intervention}</td>
+                <td className="text-right"><Chip tone={levelTone(r.pressure_level)}>{fmt(r.pressure_index)} · {r.pressure_level}</Chip></td>
+                <td className="text-ink-2">{label(r.dominant_pressure)}</td>
+                <td className="text-right font-medium">{fmt(r.remaining_recovery_gap)}</td>
+                <td className="text-ink-2">{r.strategic_segment}</td>
+                <td className="text-muted">{r.recommended_intervention}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <div className="px-4 pb-4"><DataNote>{dataLabel} Recovery gap = 2024 HRPI minus 2018–19 baseline.</DataNote></div>
-    </div>
+      <div className="px-5 pb-5"><DataNote>{dataLabel} Recovery gap = 2024 HRPI minus 2018–19 baseline.</DataNote></div>
+    </Card>
   );
 }

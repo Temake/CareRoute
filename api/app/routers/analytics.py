@@ -72,6 +72,21 @@ def region(system_id: int, s: Session = Depends(get_session)):
     })
 
 
+@router.get("/pressure/trend")
+def pressure_trend(s: Session = Depends(get_session)):
+    uk = {r.system_id for r in s.exec(select(Region).where(Region.country_name == "United Kingdom"))}
+    rows = s.exec(select(PressureScore.year, PressureScore.system_id, PressureScore.pressure_index)).all()
+    by_year = {}
+    for year, sid, p in rows:
+        y = by_year.setdefault(year, {"year": year, "all": [], "uk": []})
+        y["all"].append(p)
+        if sid in uk:
+            y["uk"].append(p)
+    out = [{"year": y, "mean": round(sum(v["all"]) / len(v["all"]), 2), "uk_mean": round(sum(v["uk"]) / len(v["uk"]), 2)}
+           for y, v in sorted(by_year.items())]
+    return {**labelled(out), "aggregation": "Unweighted mean of regional pressure index"}
+
+
 @router.get("/countries")
 def countries(s: Session = Depends(get_session)):
     rows = s.exec(select(RegionalIntelligence)).all()
